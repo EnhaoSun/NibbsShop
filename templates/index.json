@@ -1,50 +1,63 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "wow_hero": {
+      "type": "wow-hero",
+      "settings": {}
+    },
+    "wow_categories": {
+      "type": "wow-categories",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "crunchy": {
+          "type": "category",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "label": "Crunchy",
+            "search_term": "chips",
+            "art": "crunchy",
+            "color": "#FFDA58"
           }
         },
-        "button": {
-          "type": "buttons",
+        "sweet": {
+          "type": "category",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "label": "Sweet",
+            "search_term": "candy",
+            "art": "sweet",
+            "color": "#FFD5DC"
+          }
+        },
+        "drinks": {
+          "type": "category",
+          "settings": {
+            "label": "Drinks",
+            "search_term": "drink",
+            "art": "drinks",
+            "color": "#FFF6E5"
+          }
+        },
+        "spicy": {
+          "type": "category",
+          "settings": {
+            "label": "Spicy",
+            "search_term": "noodles",
+            "art": "spicy",
+            "color": "#FF602C"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "crunchy",
+        "sweet",
+        "drinks",
+        "spicy"
       ],
-      "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
-      }
+      "settings": {}
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
+        "title": "Find your next favourite",
+        "heading_size": "h0",
+        "description": "<p>Discover something delicious.</p>",
         "show_description": false,
         "description_style": "body",
         "collection": "all",
@@ -56,20 +69,54 @@
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "swipe_on_mobile": false,
-        "image_ratio": "adapt",
+        "image_ratio": "square",
         "image_shape": "default",
         "show_secondary_image": true,
         "show_vendor": false,
         "show_rating": false,
-        "quick_add": "none",
+        "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 32,
+        "padding_bottom": 32
       }
+    },
+    "wow_videos": {
+      "type": "wow-videos",
+      "blocks": {
+        "crunch": {
+          "type": "clip",
+          "settings": {
+            "title": "That perfect crunch",
+            "art": "crunchy"
+          }
+        },
+        "sip": {
+          "type": "clip",
+          "settings": {
+            "title": "Ice cold moments",
+            "art": "drinks"
+          }
+        },
+        "sweet": {
+          "type": "clip",
+          "settings": {
+            "title": "Sweet & juicy",
+            "art": "sweet"
+          }
+        }
+      },
+      "block_order": [
+        "crunch",
+        "sip",
+        "sweet"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "wow_hero",
+    "wow_categories",
+    "featured_collection",
+    "wow_videos"
   ]
 }

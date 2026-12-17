@@ -11,6 +11,13 @@
     "name": "t:settings_schema.logo.name",
     "settings": [
       {
+        "type": "text",
+        "id": "wow_brand_name",
+        "label": "Storefront wordmark",
+        "default": "WowSnack!",
+        "info": "Displayed when no logo is uploaded."
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "t:settings_schema.logo.settings.logo_image.label"
