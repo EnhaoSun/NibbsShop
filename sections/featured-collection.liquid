@@ -72,12 +72,18 @@
     id="collection-{{ section.id }}"
     data-id="{{ section.id }}"
   >
-    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
+    <div class="collection__title title-wrapper title-wrapper--no-top-margin page-width{% if section.settings.wow_show_header_link %} wow-collection-header{% endif %}{% if show_mobile_slider %} title-wrapper--self-padded-tablet-down{% endif %}{% if show_desktop_slider %} collection__title--desktop-slider{% endif %}">
       {%- if section.settings.title != blank -%}
         <h2 class="title inline-richtext {{ section.settings.heading_size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           {{ section.settings.title }}
         </h2>
       {%- endif -%}
+      {% if section.settings.wow_show_header_link %}
+        <a class="wow-link" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">{{ 'sections.featured_collection.view_all' | t }} <span aria-hidden="true">→</span></a>
+      {% endif %}
+      {% if section.settings.collection.products.size == 0 or section.settings.collection == blank %}
+        {% if section.settings.wow_show_samples %}<p class="wow-sample-notice">Example product photography · real products will appear here when added.</p>{% endif %}
+      {% endif %}
       {%- if section.settings.description != blank
         or section.settings.show_description
         and section.settings.collection.description != empty
@@ -135,9 +141,15 @@
             {%- endfor -%}
           {% endpaginate %}
         {%- else -%}
-          <li class="grid__item" style="width:100%;max-width:100%">
-            <p class="wow-empty">{% if request.design_mode %}Select a collection with real products to preview your snack cards.{% else %}{{ 'sections.collection_template.empty' | t }}{% endif %}</p>
-          </li>
+          {% if section.settings.wow_show_samples %}
+            {% for i in (1..4) %}
+              <li class="grid__item">{% render 'wow-sample-card', sample_index: i %}</li>
+            {% endfor %}
+          {% else %}
+            <li class="grid__item" style="width:100%;max-width:100%">
+              <p class="wow-empty">{% if request.design_mode %}Select a collection with real products to preview your snack cards.{% else %}{{ 'sections.collection_template.empty' | t }}{% endif %}</p>
+            </li>
+          {% endif %}
         
         {%- endif -%}
       </ul>
@@ -175,7 +187,7 @@
       {%- endif -%}
     </slider-component>
 
-    {%- if section.settings.show_view_all and more_in_collection -%}
+    {%- if section.settings.show_view_all and more_in_collection and section.settings.wow_show_header_link == false -%}
       <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
         <a
           href="{{ section.settings.collection.url }}"
@@ -198,7 +210,10 @@
   "tag": "section",
   "class": "section",
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   },
   "settings": [
     {
@@ -214,11 +229,11 @@
       "step": 1,
       "default": 4,
       "label": "t:sections.featured-collection.settings.products_to_show.label"
-    },     
+    },
     {
       "type": "header",
       "content": "t:sections.featured-collection.settings.header_text.content"
-    },   
+    },
     {
       "type": "inline_richtext",
       "id": "title",
@@ -262,7 +277,7 @@
       "type": "checkbox",
       "id": "show_description",
       "label": "t:sections.featured-collection.settings.show_description.label",
-      "default": false   
+      "default": false
     },
     {
       "type": "select",
@@ -287,7 +302,7 @@
     {
       "type": "header",
       "content": "t:sections.featured-collection.settings.header_collection.content"
-    },    
+    },
     {
       "type": "range",
       "id": "columns_desktop",
@@ -297,7 +312,7 @@
       "default": 4,
       "label": "t:sections.featured-collection.settings.columns_desktop.label"
     },
-        {
+    {
       "type": "checkbox",
       "id": "enable_desktop_slider",
       "label": "t:sections.featured-collection.settings.enable_desktop_slider.label",
@@ -335,7 +350,7 @@
         }
       ],
       "default": "solid"
-    }, 
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
@@ -465,13 +480,13 @@
           "label": "t:sections.featured-collection.settings.columns_mobile.options__2.label"
         }
       ]
-    },    
+    },
     {
       "type": "checkbox",
       "id": "swipe_on_mobile",
       "default": false,
       "label": "t:sections.featured-collection.settings.swipe_on_mobile.label"
-    },          
+    },
     {
       "type": "header",
       "content": "t:sections.all.padding.section_padding_heading"
@@ -495,6 +510,19 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "checkbox",
+      "id": "wow_show_samples",
+      "label": "Show design samples if collection is empty",
+      "default": false,
+      "info": "Clearly labelled sample photos; no prices, ratings, or purchase links."
+    },
+    {
+      "type": "checkbox",
+      "id": "wow_show_header_link",
+      "label": "Show view-all link beside heading",
+      "default": false
     }
   ],
   "presets": [

@@ -41,6 +41,12 @@
           "settings": {
             "share_label": "Share"
           }
+        },
+        "food": {
+          "type": "wow_food_info",
+          "settings": {
+            "heading": "Know your snack"
+          }
         }
       },
       "block_order": [
@@ -51,21 +57,22 @@
         "quantity_selector",
         "buy_buttons",
         "description",
+        "food",
         "share"
       ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
         "media_position": "left",
-        "gallery_layout": "stacked",
+        "gallery_layout": "thumbnail_slider",
         "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "contain",
         "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
+        "mobile_thumbnails": "show",
         "hide_variants": true,
         "enable_video_looping": false,
-        "padding_top": 28,
+        "padding_top": 24,
         "padding_bottom": 24
       }
     },
@@ -79,8 +86,8 @@
     "related-products": {
       "type": "related-products",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
+        "heading": "More to crave",
+        "heading_size": "h1",
         "products_to_show": 4,
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
@@ -90,14 +97,19 @@
         "show_vendor": false,
         "show_rating": false,
         "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "padding_top": 24,
+        "padding_bottom": 32
       }
+    },
+    "wow_moment": {
+      "type": "wow-product-moment",
+      "settings": {}
     }
   },
   "order": [
     "main",
     "disclosures",
+    "wow_moment",
     "related-products"
   ]
 }

@@ -1,0 +1,25 @@
+{%- liquid
+  assign keys = 'taste_notes,ingredients,allergens,net_weight,origin,storage,nutrition' | split: ','
+  assign labels = 'Taste & texture,Ingredients,Allergens,Net weight,Country of origin,Storage,Nutrition' | split: ','
+  assign found = false
+  for key in keys
+    if product.metafields.custom[key] != blank
+      assign found = true
+    endif
+  endfor
+-%}
+{% if found or request.design_mode %}
+  <div class="wow-food-info quick-add-hidden" {{ block.shopify_attributes }}>
+    <h2>{{ block.settings.heading | escape }}</h2>
+    {% for key in keys %}
+      {% assign value = product.metafields.custom[key] %}
+      {% if value != blank %}
+        <details{% if key == 'ingredients' or key == 'allergens' %} open{% endif %}>
+          <summary><span>{{ labels[forloop.index0] | escape }}</span><span class="wow-detail-mark" aria-hidden="true"></span></summary>
+          <div class="wow-food-value rte">{{ value | metafield_tag }}</div>
+        </details>
+      {% endif %}
+    {% endfor %}
+    {% if found == false and request.design_mode %}<p class="wow-video-note">Add verified food information to this product’s custom metafields to show it here.</p>{% endif %}
+  </div>
+{% endif %}

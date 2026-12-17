@@ -2,7 +2,14 @@
   "sections": {
     "wow_hero": {
       "type": "wow-hero",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Pop & Play × ASMR",
+        "heading": "CRUNCH.\nSIP.",
+        "heading_accent": "REPEAT.",
+        "description": "Imported snacks, fizzy drinks and bold flavours for every mood.",
+        "button_label": "Shop All Snacks",
+        "show_strip": false
+      }
     },
     "wow_categories": {
       "type": "wow-categories",
@@ -13,7 +20,7 @@
             "label": "Crunchy",
             "search_term": "chips",
             "art": "crunchy",
-            "color": "#FFDA58"
+            "color": "#FFB9A5"
           }
         },
         "sweet": {
@@ -22,7 +29,7 @@
             "label": "Sweet",
             "search_term": "candy",
             "art": "sweet",
-            "color": "#FFD5DC"
+            "color": "#FFB4C7"
           }
         },
         "drinks": {
@@ -31,7 +38,7 @@
             "label": "Drinks",
             "search_term": "drink",
             "art": "drinks",
-            "color": "#FFF6E5"
+            "color": "#B8E5CC"
           }
         },
         "spicy": {
@@ -40,7 +47,7 @@
             "label": "Spicy",
             "search_term": "noodles",
             "art": "spicy",
-            "color": "#FF602C"
+            "color": "#FFDA90"
           }
         }
       },
@@ -50,18 +57,21 @@
         "drinks",
         "spicy"
       ],
-      "settings": {}
+      "settings": {
+        "heading": "",
+        "eyebrow": ""
+      }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Find your next favourite",
-        "heading_size": "h0",
-        "description": "<p>Discover something delicious.</p>",
+        "title": "Featured Snacks",
+        "heading_size": "h1",
+        "description": "",
         "show_description": false,
         "description_style": "body",
         "collection": "all",
-        "products_to_show": 8,
+        "products_to_show": 4,
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "full_width": false,
@@ -76,8 +86,10 @@
         "show_rating": false,
         "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 32,
-        "padding_bottom": 32
+        "padding_top": 16,
+        "padding_bottom": 16,
+        "wow_show_samples": true,
+        "wow_show_header_link": true
       }
     },
     "wow_videos": {
@@ -100,8 +112,8 @@
         "sweet": {
           "type": "clip",
           "settings": {
-            "title": "Sweet & juicy",
-            "art": "sweet"
+            "title": "Spicy & satisfying",
+            "art": "spicy"
           }
         }
       },
@@ -110,6 +122,50 @@
         "sip",
         "sweet"
       ],
+      "settings": {
+        "heading": "ASMR Moments",
+        "eyebrow": "",
+        "description": "Crunchy sounds. Fizzy sips. Satisfying bites.",
+        "show_sample_clips": true
+      }
+    },
+    "wow_new": {
+      "type": "wow-new-arrivals",
+      "settings": {}
+    },
+    "wow_perks": {
+      "type": "wow-perks",
+      "blocks": {
+        "flavours": {
+          "type": "perk",
+          "settings": {
+            "icon": "globe",
+            "heading": "Discover new flavours",
+            "description": "Something for every craving"
+          }
+        },
+        "delivery": {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "heading": "Delivery options",
+            "description": "See options at checkout"
+          }
+        },
+        "checkout": {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "heading": "Shopify checkout",
+            "description": "Shop with confidence"
+          }
+        }
+      },
+      "block_order": [
+        "flavours",
+        "delivery",
+        "checkout"
+      ],
       "settings": {}
     }
   },
@@ -117,6 +173,8 @@
     "wow_hero",
     "wow_categories",
     "featured_collection",
-    "wow_videos"
+    "wow_videos",
+    "wow_new",
+    "wow_perks"
   ]
 }

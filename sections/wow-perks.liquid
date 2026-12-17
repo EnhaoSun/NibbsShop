@@ -1,0 +1,100 @@
+<div class="wow-wrap">
+  <div class="wow-perks">
+    {% for block in section.blocks %}
+      <div class="wow-perk" {{ block.shopify_attributes }}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {% case block.settings.icon %}
+            {% when 'globe' %}<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+            {% when 'truck' %}<path d="M2 5h13v13H2zM15 10h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="var(--wow-cream)"/><circle cx="18" cy="18" r="2" fill="var(--wow-cream)"/>
+            {% else %}<path d="M12 2l8 3v6c0 5-4 9-8 11-4-2-8-6-8-11V5zM8 12l3 3 5-6"/>
+          {% endcase %}
+        </svg>
+        <div><strong>{% if block.settings.link != blank %}<a href="{{ block.settings.link }}">{{ block.settings.heading | escape }}</a>{% else %}{{ block.settings.heading | escape }}{% endif %}</strong><span>{{ block.settings.description | escape }}</span></div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Wow · Store information",
+  "max_blocks": 3,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Information",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "label": "Globe",
+              "value": "globe"
+            },
+            {
+              "label": "Delivery",
+              "value": "truck"
+            },
+            {
+              "label": "Shield",
+              "value": "shield"
+            }
+          ],
+          "default": "globe"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Discover new flavours"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Something for every craving"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Optional link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wow · Store information",
+      "blocks": [
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "globe",
+            "heading": "Discover new flavours",
+            "description": "Something for every craving"
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "truck",
+            "heading": "Delivery options",
+            "description": "See options at checkout"
+          }
+        },
+        {
+          "type": "perk",
+          "settings": {
+            "icon": "shield",
+            "heading": "Shopify checkout",
+            "description": "Shop with confidence"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

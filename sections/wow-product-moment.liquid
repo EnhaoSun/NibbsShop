@@ -1,0 +1,57 @@
+{% liquid
+  assign clip = product.media | where: 'media_type', 'video' | first
+  assign custom_clip = product.metafields.custom.asmr_video.value
+  if custom_clip.media_type == 'video'
+    assign clip = custom_clip
+  endif
+%}
+{% if clip != blank %}
+  <section class="wow-wrap wow-section" aria-labelledby="WowMoment-{{ section.id }}">
+    <div class="wow-product-moment">
+      <div>
+        <p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        <h2 class="wow-title" id="WowMoment-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+        <p>{{ section.settings.description | escape }}</p>
+      </div>
+      {{ clip | video_tag: controls: true, autoplay: false, muted: true, playsinline: true, preload: 'none', image_size: '800x' }}
+    </div>
+  </section>
+{% elsif request.design_mode %}
+  <section class="wow-wrap wow-section"><p class="wow-empty">Upload a product video or connect its custom.asmr_video metafield to show this product’s ASMR moment.</p></section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Wow · Product ASMR",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "TURN THE SOUND ON"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A closer bite."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "See the texture and hear the crunch. Take a closer look before your next snack break."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wow · Product ASMR"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

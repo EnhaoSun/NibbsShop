@@ -1,5 +1,7 @@
-<section class="wow-wrap wow-section" aria-labelledby="WowCategories-{{ section.id }}">
-  <div class="wow-heading"><div><p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 class="wow-title" id="WowCategories-{{ section.id }}">{{ section.settings.heading | escape }}</h2></div><a class="wow-btn" href="{{ routes.all_products_collection_url }}">{{ section.settings.all_label | escape }} <span aria-hidden="true">→</span></a></div>
+<section class="wow-wrap wow-section" aria-label="{{ section.settings.heading | default: 'Snack categories' | escape }}">
+  {% if section.settings.heading != blank or section.settings.eyebrow != blank %}
+    <div class="wow-heading"><div>{% if section.settings.eyebrow != blank %}<p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}{% if section.settings.heading != blank %}<h2 class="wow-title">{{ section.settings.heading | escape }}</h2>{% endif %}</div>{% if section.settings.all_label != blank %}<a class="wow-link" href="{{ routes.all_products_collection_url }}">{{ section.settings.all_label | escape }} <span aria-hidden="true">→</span></a>{% endif %}</div>
+  {% endif %}
   <div class="wow-category-grid">
     {% for block in section.blocks %}
       {% liquid
@@ -10,16 +12,17 @@
           assign search_term = block.settings.search_term | url_encode
           assign destination = routes.search_url | append: '?type=product&q=' | append: search_term
         endif
+        assign fallback_image = 'wow-peach-' | append: block.settings.art | append: '.webp'
       %}
       {% if destination != blank %}<a href="{{ destination }}" class="wow-category" style="--wow-tile:{{ block.settings.color }}" {{ block.shopify_attributes }}>{% else %}<div class="wow-category" style="--wow-tile:{{ block.settings.color }}" {{ block.shopify_attributes }}>{% endif %}
+        <div class="wow-category__label"><span>{{ label | escape }}</span>{% if destination != blank %}<span class="wow-category__arrow" aria-hidden="true">→</span>{% endif %}</div>
         <div class="wow-category__media">
           {% if tile_image != blank %}
             {{ tile_image | image_url: width: 800 | image_tag: widths: '180, 300, 450, 600, 800', sizes: '(min-width: 750px) 25vw, 50vw', loading: 'lazy' }}
           {% else %}
-            {% render 'wow-art', kind: block.settings.art %}
+            <img src="{{ fallback_image | asset_url }}" alt="" width="195" height="114" loading="lazy">
           {% endif %}
         </div>
-        <div class="wow-category__label"><span>{{ label | escape }}</span>{% if destination != blank %}<span class="wow-category__arrow" aria-hidden="true">↗</span>{% endif %}</div>
       {% if destination != blank %}</a>{% else %}</div>{% endif %}
     {% endfor %}
   </div>
@@ -33,14 +36,12 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "FIND YOUR FLAVOUR"
+      "label": "Eyebrow"
     },
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading",
-      "default": "What's your craving?"
+      "label": "Heading"
     },
     {
       "type": "text",
@@ -80,7 +81,7 @@
         {
           "type": "select",
           "id": "art",
-          "label": "Placeholder illustration",
+          "label": "Default food photograph",
           "options": [
             {
               "value": "crunchy",
@@ -107,27 +108,27 @@
           "label": "Tile colour",
           "options": [
             {
+              "label": "Peach",
+              "value": "#FFB9A5"
+            },
+            {
+              "label": "Strawberry",
+              "value": "#FFB4C7"
+            },
+            {
+              "label": "Mint",
+              "value": "#B8E5CC"
+            },
+            {
+              "label": "Melon",
+              "value": "#FFDA90"
+            },
+            {
               "label": "Cream",
-              "value": "#FFF6E5"
-            },
-            {
-              "label": "Orange",
-              "value": "#FF602C"
-            },
-            {
-              "label": "Blue",
-              "value": "#2544AD"
-            },
-            {
-              "label": "Yellow",
-              "value": "#FFDA58"
-            },
-            {
-              "label": "Pink",
-              "value": "#FFD5DC"
+              "value": "#FFF4E8"
             }
           ],
-          "default": "#FFDA58"
+          "default": "#FFB9A5"
         }
       ]
     }
@@ -142,7 +143,7 @@
             "label": "Crunchy",
             "search_term": "chips",
             "art": "crunchy",
-            "color": "#FFDA58"
+            "color": "#FFB9A5"
           }
         },
         {
@@ -151,7 +152,7 @@
             "label": "Sweet",
             "search_term": "candy",
             "art": "sweet",
-            "color": "#FFD5DC"
+            "color": "#FFB4C7"
           }
         },
         {
@@ -160,7 +161,7 @@
             "label": "Drinks",
             "search_term": "drink",
             "art": "drinks",
-            "color": "#FFF6E5"
+            "color": "#B8E5CC"
           }
         },
         {
@@ -169,7 +170,7 @@
             "label": "Spicy",
             "search_term": "noodles",
             "art": "spicy",
-            "color": "#FF602C"
+            "color": "#FFDA90"
           }
         }
       ]

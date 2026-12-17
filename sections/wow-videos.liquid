@@ -1,7 +1,7 @@
 {% liquid
   assign visible_count = 0
   for block in section.blocks
-    if block.settings.video != blank or request.design_mode
+    if block.settings.video != blank or section.settings.show_sample_clips or request.design_mode
       assign visible_count = visible_count | plus: 1
     endif
   endfor
@@ -9,32 +9,34 @@
 {% if visible_count > 0 or request.design_mode %}
   <section class="wow-wrap wow-section" aria-labelledby="WowVideos-{{ section.id }}">
     <div class="wow-videos">
-      <div class="wow-heading"><div><p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p><h2 class="wow-title" id="WowVideos-{{ section.id }}">{{ section.settings.heading | escape }}</h2><p>{{ section.settings.description | escape }}</p></div></div>
+      <div class="wow-heading"><div>{% if section.settings.eyebrow != blank %}<p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}<h2 class="wow-title" id="WowVideos-{{ section.id }}">{{ section.settings.heading | escape }}<span class="wow-wave" aria-hidden="true"><i style="--wow-bar:8px"></i><i style="--wow-bar:15px"></i><i style="--wow-bar:24px"></i><i style="--wow-bar:13px"></i><i style="--wow-bar:7px"></i></span></h2><p>{{ section.settings.description | escape }}</p></div></div>
       <div class="wow-video-grid">
         {% for block in section.blocks %}
-          {% if block.settings.video != blank or request.design_mode %}
+          {% if block.settings.video != blank or section.settings.show_sample_clips or request.design_mode %}
             {% assign featured_product = block.settings.product %}
+            {% assign fallback_image = 'wow-peach-' | append: block.settings.art | append: '.webp' %}
             <article class="wow-video-card" {{ block.shopify_attributes }}>
               <div class="wow-video-media">
                 {% if block.settings.video != blank %}
                   {{ block.settings.video | video_tag: controls: true, autoplay: false, muted: true, playsinline: true, preload: 'none', image_size: '600x' }}
                 {% elsif block.settings.image != blank %}
-                  {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 450, 600, 800', sizes: '(min-width: 750px) 33vw, 50vw', loading: 'lazy' }}
+                  {{ block.settings.image | image_url: width: 800 | image_tag: widths: '300, 450, 600, 800', sizes: '(min-width: 750px) 33vw, 33vw', loading: 'lazy' }}
                 {% else %}
-                  {% render 'wow-art', kind: block.settings.art %}
+                  <img src="{{ fallback_image | asset_url }}" alt="" width="195" height="114" loading="lazy">
                 {% endif %}
               </div>
               <div class="wow-video-card__body">
                 <h3 class="wow-video-card__title">{{ block.settings.title | escape }}</h3>
-                {% if featured_product != blank %}
+                {% if block.settings.video == blank %}
+                  <p class="wow-video-note">Photo preview · clip coming soon</p>
+                {% elsif featured_product != blank %}
                   <a href="{{ featured_product.url }}" class="wow-video-product">
-                    {% if featured_product.featured_image != blank %}{{ featured_product.featured_image | image_url: width: 112 | image_tag: widths: '56, 112', sizes: '56px', loading: 'lazy' }}{% endif %}
-                    <span class="wow-video-product__text"><strong>{{ featured_product.title | escape }}</strong><span>{{ featured_product.price | money }}</span></span><span class="wow-video-product__arrow" aria-hidden="true">↗</span>
+                    {% if featured_product.featured_image != blank %}{{ featured_product.featured_image | image_url: width: 96 | image_tag: widths: '48, 96', sizes: '48px', loading: 'lazy' }}{% endif %}
+                    <span class="wow-video-product__text"><strong>{{ featured_product.title | escape }}</strong><span>{{ featured_product.price | money }}</span></span><span class="wow-video-product__arrow" aria-hidden="true">→</span>
                   </a>
                 {% elsif request.design_mode %}
                   <p class="wow-video-note">Select a product to enable shopping this video.</p>
                 {% endif %}
-                {% if block.settings.video == blank and request.design_mode %}<p class="wow-video-note">Upload a real ASMR clip in this block.</p>{% endif %}
               </div>
             </article>
           {% endif %}
@@ -53,20 +55,26 @@
     {
       "type": "text",
       "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "TURN THE SOUND ON"
+      "label": "Eyebrow"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Watch it. Crave it. Shop it."
+      "default": "ASMR Moments"
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Real bites, real crunch, real snacks. Shop what you see."
+      "default": "Crunchy sounds. Fizzy sips. Satisfying bites."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sample_clips",
+      "label": "Show photo previews when clips are missing",
+      "default": false,
+      "info": "No fake play buttons or view counts. Turn off when real clips are ready."
     }
   ],
   "blocks": [
@@ -88,7 +96,7 @@
         {
           "type": "image_picker",
           "id": "image",
-          "label": "Editor placeholder image"
+          "label": "Photo preview (optional)"
         },
         {
           "type": "product",
@@ -98,7 +106,7 @@
         {
           "type": "select",
           "id": "art",
-          "label": "Editor placeholder",
+          "label": "Default preview photo",
           "options": [
             {
               "value": "crunchy",

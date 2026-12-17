@@ -1,0 +1,19 @@
+{% liquid
+  assign sample_name = 'Crispy seaweed chips'
+  assign sample_asset = 'wow-peach-product1.webp'
+  case sample_index
+    when 2
+      assign sample_name = 'Peach gummies'
+      assign sample_asset = 'wow-peach-product2.webp'
+    when 3
+      assign sample_name = 'Lychee soda'
+      assign sample_asset = 'wow-peach-product3.webp'
+    when 4
+      assign sample_name = 'Spicy ramen'
+      assign sample_asset = 'wow-peach-product4.webp'
+  endcase
+%}
+<div class="wow-sample-card">
+  <img src="{{ sample_asset | asset_url }}" alt="" width="186" height="152" loading="lazy">
+  <div class="wow-sample-card__body"><h3>{{ sample_name | escape }}</h3><p>Design sample · not for sale</p></div>
+</div>

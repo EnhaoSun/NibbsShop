@@ -1,8 +1,8 @@
-<section class="wow-wrap wow-section" aria-labelledby="WowHero-{{ section.id }}">
+<section class="wow-wrap wow-section wow-hero-section" aria-labelledby="WowHero-{{ section.id }}">
   <div class="wow-hero">
     <div class="wow-hero__copy">
       {% if section.settings.eyebrow != blank %}<p class="wow-eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
-      <h2 class="wow-hero__title" id="WowHero-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}</h2>
+      <h2 class="wow-hero__title" id="WowHero-{{ section.id }}">{{ section.settings.heading | escape | newline_to_br }}{% if section.settings.heading_accent != blank %}<em>{{ section.settings.heading_accent | escape }}</em>{% endif %}</h2>
       {% if section.settings.description != blank %}<p class="wow-hero__description">{{ section.settings.description | escape }}</p>{% endif %}
       {% if section.settings.button_label != blank %}
         <a class="wow-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>
@@ -12,9 +12,9 @@
       {% if section.settings.video != blank %}
         {{ section.settings.video | video_tag: controls: true, autoplay: false, muted: true, playsinline: true, preload: 'none', image_size: '1000x' }}
       {% elsif section.settings.image != blank %}
-        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '375, 550, 750, 1100, 1500, 1800', sizes: '(min-width: 750px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' }}
+        {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '375, 550, 750, 1100, 1500, 1800', sizes: '(min-width: 750px) 58vw, 56vw', loading: 'eager', fetchpriority: 'high' }}
       {% else %}
-        {% render 'wow-art', kind: 'hero' %}
+        <img src="{{ 'wow-peach-hero.webp' | asset_url }}" width="471" height="390" alt="Cool tabby cat mascot wearing pink sunglasses and headphones, enjoying a snack beside a tablet with a cat-head logo" loading="eager" fetchpriority="high">
       {% endif %}
       {% if section.settings.media_label != blank %}<span class="wow-hero__tag">{{ section.settings.media_label | escape }}</span>{% endif %}
     </div>
@@ -32,19 +32,25 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "GOOD SNACKS. GOOD MOODS."
+      "default": "Pop & Play × ASMR"
     },
     {
       "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "CRUNCH.\nSIP.\nREPEAT."
+      "default": "CRUNCH.\nSIP."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Accent line",
+      "default": "REPEAT."
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Find your next favourite bite. A little crunch, a little fizz, a whole lot of joy."
+      "default": "Imported snacks, fizzy drinks and bold flavours for every mood."
     },
     {
       "type": "text",
@@ -60,7 +66,7 @@
     {
       "type": "image_picker",
       "id": "image",
-      "label": "Food close-up image"
+      "label": "Hero photograph (optional override)"
     },
     {
       "type": "video",
@@ -70,14 +76,13 @@
     {
       "type": "text",
       "id": "media_label",
-      "label": "Media label",
-      "default": "THE SNACK EDIT"
+      "label": "Media label"
     },
     {
       "type": "checkbox",
       "id": "show_strip",
       "label": "Show category strip",
-      "default": true
+      "default": false
     }
   ],
   "presets": [
