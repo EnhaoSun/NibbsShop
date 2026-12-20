@@ -9,7 +9,7 @@
   {% assign aisle = collections[handle] %}
   {% assign term = terms[forloop.index0] | url_encode %}
   {% assign destination = routes.search_url | append: '?type=product&q=' | append: term %}
-  {% if aisle != blank %}{% assign destination = aisle.url %}{% endif %}
+  {% assign destination = aisle.url | default: destination %}
   {% if tabs %}
     <a href="{{ destination }}" {% if collection.handle == handle %}aria-current="page"{% endif %}>{{ name }}</a>
   {% else %}

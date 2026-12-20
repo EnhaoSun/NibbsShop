@@ -11,13 +11,15 @@
     assign shelf = shelf | default: collections['nibbs-picks']
   elsif mode == 'fresh' and shelf == blank
     assign shelf = collections['new-in']
-    unless shelf.products_count > 0
+    assign new_in_count = shelf.products_count | default: 0 | plus: 0
+    unless new_in_count > 0
       assign shelf = collections.all
       assign heading = 'On the shelf'
     endunless
   endif
   assign show_shelf = false
-  if shelf.products_count > 0
+  assign shelf_count = shelf.products_count | default: 0 | plus: 0
+  if shelf_count > 0
     assign show_shelf = true
     assign count = shelf.products.size | at_most: count
   elsif mode == 'fresh'
