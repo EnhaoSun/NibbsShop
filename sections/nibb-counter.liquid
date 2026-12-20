@@ -1,41 +1,18 @@
-{%- liquid
-  assign shelf = section.settings.collection | default: collections.all
-  assign shelf_count = shelf.products_count | default: 0
-  assign sample_names = 'Sea Salt Crunch|Sour Peach|Brown Butter|Matcha Mochi' | split: '|'
-  assign sample_colors = '#FFC21A|#FF7A59|#C97B3F|#8BC34A' | split: '|'
--%}
-<section class="nibb-counter" aria-labelledby="nibb-counter-{{ section.id }}">
-  <div class="nibb-counter__stage">
-    <div class="nibb-counter__meta nibb-mono"><span>Welcome to the counter{% if shelf_count > 0 %} · {{ shelf.products_count }} snacks{% endif %}</span><span class="nibb-counter__scroll">Scroll — the counter is open</span></div>
-    <h1 class="nibb-display nibb-counter__title" id="nibb-counter-{{ section.id }}"><span>Nibb's</span> <span>Shop</span></h1>
-    <div class="nibb-counter__goods">
-      {% for i in (0..3) %}
-        {% assign item = shelf.products[i] %}
-        {% assign name = sample_names[i] %}
-        {% assign color = sample_colors[i] %}
-        {% if item != blank %}<a class="nibb-counter__pack" href="{{ item.url }}" aria-label="{{ item.title | escape }}">{% else %}<div class="nibb-counter__pack">{% endif %}
-          {% render 'nibb-product-image', item: item, sample_title: name, sample_color: color %}
-        {% if item != blank %}</a>{% else %}</div>{% endif %}
-      {% endfor %}
-    </div>
-    <img class="nibb-counter__mascot" src="{{ 'nibb-counter-cutout.png' | asset_url }}" alt="Nibb, the hamster shopkeeper in his signature red hat" width="536" height="778" loading="eager" fetchpriority="high">
-    {% if shelf_count < 4 %}<span class="nibb-counter__preview nibb-mono">Illustrative snack packs</span>{% endif %}
-  </div>
-  <div class="nibb-counter__bar">
-    <div><p class="nibb-mono">Today at the counter</p><p class="nibb-block-heading">{{ section.settings.description | escape }}</p></div>
-    <div class="nibb-counter__actions">
-      <a class="nibb-button" href="{{ routes.all_products_collection_url }}">Shop the shelves</a>
-      <a class="nibb-button nibb-button--outline" href="{{ routes.root_url }}#nibb-story">Meet the boss</a>
-    </div>
+<section class="snack-hero" aria-labelledby="counter-{{ section.id }}">
+  <picture>
+    <source media="(max-width: 749px)" srcset="{{ 'nibb-snack-phone.webp' | asset_url }}" width="1086" height="1448">
+    <img src="{{ 'nibb-snack-wide.webp' | asset_url }}" alt="Nibb behind the counter with crinkle chips, peach rings and chocolate chip cookies" width="1983" height="793" fetchpriority="high" loading="eager">
+  </picture>
+  <div class="snack-intro">
+    <h1 id="counter-{{ section.id }}">{{ section.settings.title | escape }}<br><span>{{ section.settings.accent | escape }}</span></h1>
+    <p>{{ section.settings.description | escape }}</p>
+    <a class="nibb-button" href="{{ section.settings.collection.url | default: routes.all_products_collection_url }}">Shop snacks <span aria-hidden="true">→</span></a>
   </div>
 </section>
 {% schema %}
-{
-  "name": "Nibb · Cobalt counter",
-  "settings": [
-    { "type": "collection", "id": "collection", "label": "Featured snacks" },
-    { "type": "text", "id": "description", "label": "Counter message", "default": "Big snacks. One very serious hamster." }
-  ],
-  "presets": [{ "name": "Nibb · Cobalt counter" }]
-}
+{"name":"Nibb · Snack counter","settings":[
+{"type":"text","id":"title","label":"First line","default":"Tiny boss."},
+{"type":"text","id":"accent","label":"Second line","default":"Big cravings."},
+{"type":"textarea","id":"description","label":"Counter message","default":"Sweet treats and crunchy bites, handpicked by Nibb."},
+{"type":"collection","id":"collection","label":"Shop button destination"}],"presets":[{"name":"Nibb · Snack counter"}]}
 {% endschema %}

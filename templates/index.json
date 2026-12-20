@@ -8,7 +8,7 @@
       "type": "nibb-shelf",
       "settings": {
         "layout": "fresh",
-        "heading": "Just in."
+        "heading": "New in"
       }
     },
     "aisles": {
@@ -19,7 +19,7 @@
       "type": "nibb-shelf",
       "settings": {
         "layout": "rank",
-        "heading": "Top of the week."
+        "heading": "This week’s favourites"
       }
     },
     "wow_videos": {
@@ -64,28 +64,30 @@
       "type": "nibb-shelf",
       "settings": {
         "layout": "picks",
-        "heading": "Nibb’s picks."
+        "heading": "Nibb’s picks"
       }
     },
     "bundles": {
       "type": "nibb-shelf",
       "settings": {
         "layout": "bundles",
-        "heading": "Boxes, sorted."
+        "heading": "Snack boxes"
       }
     },
     "nibb_story": {
       "type": "nibb-story",
-      "settings": {}
+      "settings": {
+        "heading": "Meet Nibb"
+      }
     }
   },
   "order": [
     "counter",
-    "fresh",
     "aisles",
+    "fresh",
     "rank",
-    "wow_videos",
     "picks",
+    "wow_videos",
     "bundles",
     "nibb_story"
   ]

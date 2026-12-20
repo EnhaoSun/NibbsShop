@@ -29,7 +29,7 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
-          <nav class="menu-drawer__navigation"><div class="nibb-mobile-nav menu-drawer__menu list-menu" role="group" aria-label="Shop navigation">{% render 'nibb-nav-links' %}</div>
+          <nav class="menu-drawer__navigation"><div class="nibb-mobile-nav menu-drawer__menu list-menu" role="group" aria-label="Shop navigation">{% render 'nibb-nav-links' %}{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a>{% endif %}</div>
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- for link in section.settings.menu.links -%}
                 <li>

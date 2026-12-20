@@ -1,5 +1,5 @@
 {% if item != blank %}
-  {% if item.available and item.has_only_default_variant and item.selected_or_first_available_variant.quantity_rule.min == 1 and item.selected_or_first_available_variant.quantity_rule.increment == 1 %}
+  {% if item.available and item.requires_selling_plan == false and item.has_only_default_variant and item.selected_or_first_available_variant.quantity_rule.min == 1 and item.selected_or_first_available_variant.quantity_rule.increment == 1 %}
     <product-form class="nibb-quick-add">
       <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
       {% form 'product', item, id: form_id, class: 'form' %}

@@ -1,38 +1,21 @@
-<section class="nibb-aisles" id="nibb-aisles" aria-labelledby="nibb-aisle-heading-{{ section.id }}">
-  <div class="nibb-section-head nibb-wrap">
-    <h2 class="nibb-display" id="nibb-aisle-heading-{{ section.id }}">The aisles</h2>
-    <p>Six shelves, one counter. Find the flavour you're craving.</p>
-  </div>
-  <div class="nibb-aisle-list">
-    {% if section.blocks.size > 0 %}
-      {% for block in section.blocks %}
-        {% assign aisle = block.settings.collection %}
-        {% assign label = block.settings.label | default: aisle.title %}
-        {% assign destination = block.settings.link | default: aisle.url | default: routes.all_products_collection_url %}
-        <a class="nibb-aisle" href="{{ destination }}" {{ block.shopify_attributes }}>
-          <span class="nibb-aisle__label">{{ label | escape }}</span>
-          {% if aisle.products.first != blank %}<span class="nibb-aisle__peek" aria-hidden="true">{% render 'nibb-product-image', item: aisle.products.first %}</span>{% endif %}
-          {% if aisle != blank %}<span class="nibb-mono nibb-aisle__count">{{ aisle.products_count }} items</span>{% endif %}
-          <span class="nibb-aisle__arrow" aria-hidden="true">→</span>
-        </a>
-      {% endfor %}
-    {% else %}
-      {% render 'nibb-aisle-links' %}
-    {% endif %}
+<section class="snack-cats nibb-wrap" id="nibb-aisles" aria-labelledby="aisles-{{ section.id }}">
+  <h2 class="nibb-display" id="aisles-{{ section.id }}">Shop by category</h2>
+  <div class="snack-cat-list">
+  {% if section.blocks.size == 0 %}
+    {% render 'nibb-aisle-links' %}
+  {% else %}
+    {% for block in section.blocks %}
+      {% assign aisle = block.settings.collection %}
+      {% assign photo = block.settings.photo | default: aisle.image | default: aisle.products.first.featured_image %}
+      {% assign fallback = forloop.index0 | modulo: 6 | prepend: 'nibb-category-' | append: '.webp' %}
+      <a href="{{ block.settings.link | default: aisle.url | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+        {% if photo != blank %}{{ photo | image_url: width: 360 | image_tag: loading: 'lazy', alt: '' }}{% else %}<img src="{{ fallback | asset_url }}" alt="" width="360" height="360" loading="lazy">{% endif %}
+        {{ block.settings.label | default: aisle.title | default: 'Snacks' | escape }}
+      </a>
+    {% endfor %}
+  {% endif %}
   </div>
 </section>
 {% schema %}
-{
-  "name": "Nibb · The aisles",
-  "max_blocks": 8,
-  "blocks": [
-    { "type": "aisle", "name": "Aisle", "settings": [
-      { "type": "text", "id": "label", "label": "Label", "default": "Snacks" },
-      { "type": "collection", "id": "collection", "label": "Collection" },
-      { "type": "url", "id": "link", "label": "Custom link (optional)" }
-    ] }
-  ],
-  "settings": [],
-  "presets": [{ "name": "Nibb · The aisles" }]
-}
+{"name":"Nibb · The aisles","max_blocks":8,"blocks":[{"type":"aisle","name":"Aisle","settings":[{"type":"text","id":"label","label":"Label"},{"type":"collection","id":"collection","label":"Collection"},{"type":"image_picker","id":"photo","label":"Category photo"},{"type":"url","id":"link","label":"Custom link"}]}],"settings":[],"presets":[{"name":"Nibb · The aisles"}]}
 {% endschema %}

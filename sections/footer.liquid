@@ -122,7 +122,7 @@
                           }}
                         </div>
                       {%- else -%}
-                        <img class="nibb-footer-logo" src="{{ 'nibb-logo.webp' | asset_url }}" width="1024" height="1024" alt="" loading="lazy">
+                        <img class="nibb-footer-logo" src="{{ 'nibb-wordmark.webp' | asset_url }}" width="800" height="267" alt="Nibb’s Shop" loading="lazy">
                       {%- endif -%}
                       {%- if settings.brand_headline != blank -%}
                         <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
@@ -167,7 +167,6 @@
             data-cascade
           {% endif %}
         >
-          <img class="nibb-footer-peek" src="{{ 'nibb-counter-cutout.png' | asset_url }}" alt="" width="536" height="778" loading="lazy">
           {%- if section.settings.newsletter_enable -%}
             <div class="footer-block__newsletter">
               {%- if section.settings.newsletter_heading != blank -%}

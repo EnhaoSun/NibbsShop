@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{% if request.page_type == 'index' %}#2336F5{% else %}#F4F5FF{% endif %}">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="{{ canonical_url }}">
 
     {%- if settings.favicon != blank -%}
@@ -286,6 +286,11 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      @font-face{font-family:Fredoka;src:url("{{ 'nibb-fredoka.ttf' | asset_url }}") format("truetype");font-weight:300 700;font-display:swap}
+      @font-face{font-family:Nunito;src:url("{{ 'Nunito_400Regular.ttf' | asset_url }}") format("truetype");font-weight:400;font-display:swap}
+      @font-face{font-family:Nunito;src:url("{{ 'Nunito_700Bold.ttf' | asset_url }}") format("truetype");font-weight:700;font-display:swap}
+    </style>
     {{ 'wowsnack.css' | asset_url | stylesheet_tag }}
     {% if request.page_type == 'index' %}<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>{% endif %}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
@@ -298,16 +303,6 @@
       {{ 'component-discounts.css' | asset_url | stylesheet_tag }}
     {%- endif -%}
 
-    {%- unless settings.type_body_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_body_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
-    {%- unless settings.type_header_font.system? -%}
-      {% comment %}theme-check-disable AssetPreload{% endcomment %}
-      <link rel="preload" as="font" href="{{ settings.type_header_font | font_url }}" type="font/woff2" crossorigin>
-      {% comment %}theme-check-enable AssetPreload{% endcomment %}
-    {%- endunless -%}
 
     {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
       {{ 'component-localization-form.css' | asset_url | stylesheet_tag: preload: true }}

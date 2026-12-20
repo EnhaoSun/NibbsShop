@@ -1,38 +1,27 @@
 {%- liquid
   assign mode = section.settings.layout
   assign shelf = section.settings.collection
-  assign all_goods = collections.all
-  if shelf == blank
-    if mode == 'bundles'
-      assign shelf = collections.bundles
-    else
-      assign shelf = all_goods
-    endif
-  endif
-  assign shelf_count = shelf.products_count | default: 0
-  assign show_shelf = true
-  if mode == 'bundles' and all_goods.products_count > 0 and shelf_count == 0
-    assign show_shelf = false
-  endif
-  assign names = 'Sea Salt Crunch|Sour Peach Gummies|Brown Butter Cookies|Matcha Mochi|Choco Bites' | split: '|'
-  assign colors = '#FFC21A|#FF7A59|#C97B3F|#8BC34A|#E6C19B' | split: '|'
   assign heading = section.settings.heading
-  if mode == 'rank' and section.settings.collection == blank and shelf_count > 0
-    assign heading = 'From the shelves'
-  endif
-  if mode == 'fresh' and section.settings.collection == blank and shelf_count > 0
-    assign heading = 'Explore the shelves'
-  endif
   assign count = 4
-  if mode == 'rank'
-    assign count = 5
-  elsif mode == 'bundles'
+  assign names = 'Sea salt chips|Chocolate chip cookies|Peach gummies|Milk chocolate' | split: '|'
+  if mode == 'bundles'
     assign count = 3
-    assign names = 'The Crunch Box|The Sweet Box|The Surprise Box' | split: '|'
-    assign colors = '#FFC21A|#F6A2C0|#E6FF4D' | split: '|'
+    assign shelf = shelf | default: collections.bundles
+  elsif mode == 'picks'
+    assign shelf = shelf | default: collections['nibbs-picks']
+  elsif mode == 'fresh' and shelf == blank
+    assign shelf = collections['new-in']
+    unless shelf.products_count > 0
+      assign shelf = collections.all
+      assign heading = 'On the shelf'
+    endunless
   endif
-  if shelf_count > 0
+  assign show_shelf = false
+  if shelf.products_count > 0
+    assign show_shelf = true
     assign count = shelf.products.size | at_most: count
+  elsif mode == 'fresh'
+    assign show_shelf = true
   endif
 -%}
 {% if show_shelf %}
@@ -42,33 +31,16 @@
       <h2 class="nibb-display" id="nibb-shelf-{{ section.id }}">{{ heading | escape }}</h2>
       <a class="nibb-text-link" href="{{ shelf.url | default: routes.all_products_collection_url }}">Browse all <span aria-hidden="true">↗</span></a>
     </div>
-    {% if mode == 'picks' %}
-    <div class="nibb-picks-layout">
-      <div class="nibb-picks-boss"><img src="{{ 'nibb-counter-cutout.png' | asset_url }}" width="536" height="778" loading="lazy" alt="Nibb, the shopkeeper"><span class="nibb-picks-sign nibb-mono">Nibb approved</span></div>
-    {% endif %}
     <div class="nibb-shelf__grid">
       {% for i in (1..count) %}
         {% assign index = forloop.index0 %}
         {% assign item = shelf.products[index] %}
         {% assign sample_title = names[index] %}
-        {% assign sample_color = colors[index] %}
         {% assign form_id = section.id | append: '-' | append: i %}
-        {% if mode == 'rank' and forloop.first %}
-          <div class="nibb-rank-lead">
-            {% if section.settings.collection != blank or shelf_count == 0 %}<span class="nibb-rank-number" aria-hidden="true">1</span>{% endif %}
-            {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
-          </div>
-        {% elsif mode == 'rank' or mode == 'picks' %}
-          <div class="nibb-shelf-line">
-            {% if mode == 'rank' and section.settings.collection != blank or mode == 'rank' and shelf_count == 0 %}<span class="nibb-line-number nibb-mono">{{ i | prepend: '0' }}</span>{% endif %}
-            {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
-          </div>
-        {% else %}
-          {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
-        {% endif %}
+        {% render 'nibb-card', item: item, sample_title: sample_title, sample_index: index, form_id: form_id %}
       {% endfor %}
     </div>
-    {% if mode == 'picks' %}</div>{% endif %}
+
   </div>
 </section>
 {% endif %}

@@ -11,16 +11,13 @@ All four supplied reference assets are bundled locally in `assets/`:
 - `nibb-mascot.webp` — transparent character, 1024 × 1024
 - `nibb-logo.webp` — transparent brand mark, 1024 × 1024
 
-## Cobalt Counter design (2026-12-20)
+## Snack shop theme
 
-Implemented the supplied Nibb’s Shop design: cobalt / paper / ink / cherry and lime, condensed Archivo headlines, Instrument Sans text, DM Mono labels, hard-edged borders and shadows. The new homepage has Counter, Just In, Aisles, Top of the Week, Video, Nibb’s Picks, Boxes, and Meet the Boss. The cart, search, collection and product pages continue to use Dawn’s native commerce flow.
+The default header uses the integrated hamster wordmark. The responsive hero uses nibb-snack-wide.webp and nibb-snack-phone.webp. Store copy and the button collection are editable in the counter section. The six food photographs in assets/nibb-category-0.webp through -5.webp represent chips, cookies, candy, chocolate, mochi and drinks. Default links prefer matching collections, falling back to product searches. Custom aisle blocks accept individual images and links.
 
-- Hero uses the supplied design cutout `nibb-counter-cutout.png`. The four previously supplied brand WebP assets are retained.
-- Fonts are hosted locally; see `NIBB-FONT-LICENSES.md`.
-- Set real collections in each shelf section. New arrivals and rankings use their selected collection order; without that configuration actual products use neutral headings. Boxes are hidden when a live catalog contains no configured bundle collection.
-- Illustrative packs in an empty catalog are marked preview, with no price or buy action. Actual product images and Shopify prices appear when available. Real video blocks can be enabled in the theme editor; they are initially disabled.
-- Aisle names link to matching collections when available and to product searches otherwise. Set explicit collection or link in the section editor to override.
-- Food information, inventory, variant choice, search, checkout and payments remain Shopify-backed.
+Set the new-in, nibbs-picks and bundles collections or select collections in the editor. Without new-in, the first shelf displays the general catalog. Empty optional shelves stay hidden. The weekly shelf requires a manually curated collection. Sample cards on an empty first shelf have no price or add action. A second product image enables hover preview. The video section remains disabled until clips are ready.
+
+Local typefaces are Fredoka and Nunito. See FREDOKA-OFL.txt and NUNITO-OFL.txt. Earlier font assets retain their original notices.
 
 ## Preview / publish
 

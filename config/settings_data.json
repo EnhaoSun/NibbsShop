@@ -5,32 +5,32 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#F4F5FF",
+          "background": "#FFFFFF",
           "background_gradient": "",
-          "text": "#0A0E3A",
-          "button": "#D9171F",
+          "text": "#172B4D",
+          "button": "#CF243B",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#0A0E3A",
-          "shadow": "#0A0E3A"
+          "secondary_button_label": "#172B4D",
+          "shadow": "#172B4D"
         }
       },
       "scheme-2": {
         "settings": {
-          "background": "#DDE0FF",
+          "background": "#F6F9FC",
           "background_gradient": "",
-          "text": "#0A0E3A",
-          "button": "#D9171F",
+          "text": "#172B4D",
+          "button": "#CF243B",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#0A0E3A",
-          "shadow": "#0A0E3A"
+          "secondary_button_label": "#172B4D",
+          "shadow": "#172B4D"
         }
       },
       "scheme-3": {
         "settings": {
-          "background": "#2336F5",
+          "background": "#284BCC",
           "background_gradient": "",
           "text": "#FFFFFF",
-          "button": "#D9171F",
+          "button": "#CF243B",
           "button_label": "#FFFFFF",
           "secondary_button_label": "#FFFFFF",
           "shadow": "#FFFFFF"
@@ -38,24 +38,24 @@
       },
       "scheme-4": {
         "settings": {
-          "background": "#D9171F",
+          "background": "#CF243B",
           "background_gradient": "",
           "text": "#FFFFFF",
-          "button": "#F4F5FF",
-          "button_label": "#0A0E3A",
+          "button": "#FFFFFF",
+          "button_label": "#172B4D",
           "secondary_button_label": "#FFFFFF",
           "shadow": "#FFFFFF"
         }
       },
       "scheme-5": {
         "settings": {
-          "background": "#0A0E3A",
+          "background": "#172B4D",
           "background_gradient": "",
-          "text": "#F4F5FF",
-          "button": "#D9171F",
+          "text": "#FFFFFF",
+          "button": "#CF243B",
           "button_label": "#FFFFFF",
-          "secondary_button_label": "#F4F5FF",
-          "shadow": "#F4F5FF"
+          "secondary_button_label": "#FFFFFF",
+          "shadow": "#FFFFFF"
         }
       }
     },
@@ -69,34 +69,34 @@
     "spacing_grid_vertical": 20,
     "animations_reveal_on_scroll": false,
     "animations_hover_elements": "none",
-    "buttons_border_thickness": 2,
+    "buttons_border_thickness": 1,
     "buttons_border_opacity": 100,
-    "buttons_radius": 0,
+    "buttons_radius": 28,
     "buttons_shadow_opacity": 0,
     "buttons_shadow_horizontal_offset": 0,
     "buttons_shadow_vertical_offset": 4,
     "buttons_shadow_blur": 5,
-    "variant_pills_border_thickness": 2,
+    "variant_pills_border_thickness": 1,
     "variant_pills_border_opacity": 100,
-    "variant_pills_radius": 0,
+    "variant_pills_radius": 20,
     "variant_pills_shadow_opacity": 0,
     "variant_pills_shadow_horizontal_offset": 0,
     "variant_pills_shadow_vertical_offset": 4,
     "variant_pills_shadow_blur": 5,
-    "inputs_border_thickness": 2,
+    "inputs_border_thickness": 1,
     "inputs_border_opacity": 100,
-    "inputs_radius": 0,
+    "inputs_radius": 18,
     "inputs_shadow_opacity": 0,
     "inputs_shadow_horizontal_offset": 0,
     "inputs_shadow_vertical_offset": 4,
     "inputs_shadow_blur": 5,
-    "card_style": "card",
+    "card_style": "standard",
     "card_image_padding": 0,
     "card_text_alignment": "left",
     "card_color_scheme": "scheme-2",
-    "card_border_thickness": 2,
+    "card_border_thickness": 0,
     "card_border_opacity": 100,
-    "card_corner_radius": 0,
+    "card_corner_radius": 18,
     "card_shadow_opacity": 0,
     "card_shadow_horizontal_offset": 0,
     "card_shadow_vertical_offset": 4,
@@ -130,9 +130,9 @@
     "text_boxes_shadow_horizontal_offset": 0,
     "text_boxes_shadow_vertical_offset": 4,
     "text_boxes_shadow_blur": 5,
-    "media_border_thickness": 2,
+    "media_border_thickness": 0,
     "media_border_opacity": 100,
-    "media_radius": 0,
+    "media_radius": 16,
     "media_shadow_opacity": 0,
     "media_shadow_horizontal_offset": 0,
     "media_shadow_vertical_offset": 4,
@@ -154,7 +154,7 @@
     "badge_corner_radius": 0,
     "sale_badge_color_scheme": "scheme-4",
     "sold_out_badge_color_scheme": "scheme-1",
-    "brand_headline": "Nibb's Shop",
+    "brand_headline": "",
     "brand_description": "<p>Big snacks. Tiny boss.</p>",
     "brand_image_width": 100,
     "social_twitter_link": "",
@@ -389,32 +389,32 @@
       "color_schemes": {
         "scheme-1": {
           "settings": {
-            "background": "#F4F5FF",
+            "background": "#FFFFFF",
             "background_gradient": "",
-            "text": "#0A0E3A",
-            "button": "#D9171F",
+            "text": "#172B4D",
+            "button": "#CF243B",
             "button_label": "#FFFFFF",
-            "secondary_button_label": "#0A0E3A",
-            "shadow": "#0A0E3A"
+            "secondary_button_label": "#172B4D",
+            "shadow": "#172B4D"
           }
         },
         "scheme-2": {
           "settings": {
-            "background": "#DDE0FF",
+            "background": "#F6F9FC",
             "background_gradient": "",
-            "text": "#0A0E3A",
-            "button": "#D9171F",
+            "text": "#172B4D",
+            "button": "#CF243B",
             "button_label": "#FFFFFF",
-            "secondary_button_label": "#0A0E3A",
-            "shadow": "#0A0E3A"
+            "secondary_button_label": "#172B4D",
+            "shadow": "#172B4D"
           }
         },
         "scheme-3": {
           "settings": {
-            "background": "#2336F5",
+            "background": "#284BCC",
             "background_gradient": "",
             "text": "#FFFFFF",
-            "button": "#D9171F",
+            "button": "#CF243B",
             "button_label": "#FFFFFF",
             "secondary_button_label": "#FFFFFF",
             "shadow": "#FFFFFF"
@@ -422,24 +422,24 @@
         },
         "scheme-4": {
           "settings": {
-            "background": "#D9171F",
+            "background": "#CF243B",
             "background_gradient": "",
             "text": "#FFFFFF",
-            "button": "#F4F5FF",
-            "button_label": "#0A0E3A",
+            "button": "#FFFFFF",
+            "button_label": "#172B4D",
             "secondary_button_label": "#FFFFFF",
             "shadow": "#FFFFFF"
           }
         },
         "scheme-5": {
           "settings": {
-            "background": "#0A0E3A",
+            "background": "#172B4D",
             "background_gradient": "",
-            "text": "#F4F5FF",
-            "button": "#D9171F",
+            "text": "#FFFFFF",
+            "button": "#CF243B",
             "button_label": "#FFFFFF",
-            "secondary_button_label": "#F4F5FF",
-            "shadow": "#F4F5FF"
+            "secondary_button_label": "#FFFFFF",
+            "shadow": "#FFFFFF"
           }
         }
       },
@@ -453,34 +453,34 @@
       "spacing_grid_vertical": 20,
       "animations_reveal_on_scroll": false,
       "animations_hover_elements": "none",
-      "buttons_border_thickness": 2,
+      "buttons_border_thickness": 1,
       "buttons_border_opacity": 100,
-      "buttons_radius": 0,
+      "buttons_radius": 28,
       "buttons_shadow_opacity": 0,
       "buttons_shadow_horizontal_offset": 0,
       "buttons_shadow_vertical_offset": 4,
       "buttons_shadow_blur": 5,
-      "variant_pills_border_thickness": 2,
+      "variant_pills_border_thickness": 1,
       "variant_pills_border_opacity": 100,
-      "variant_pills_radius": 0,
+      "variant_pills_radius": 20,
       "variant_pills_shadow_opacity": 0,
       "variant_pills_shadow_horizontal_offset": 0,
       "variant_pills_shadow_vertical_offset": 4,
       "variant_pills_shadow_blur": 5,
-      "inputs_border_thickness": 2,
+      "inputs_border_thickness": 1,
       "inputs_border_opacity": 100,
-      "inputs_radius": 0,
+      "inputs_radius": 18,
       "inputs_shadow_opacity": 0,
       "inputs_shadow_horizontal_offset": 0,
       "inputs_shadow_vertical_offset": 4,
       "inputs_shadow_blur": 5,
-      "card_style": "card",
+      "card_style": "standard",
       "card_image_padding": 0,
       "card_text_alignment": "left",
       "card_color_scheme": "scheme-2",
-      "card_border_thickness": 2,
+      "card_border_thickness": 0,
       "card_border_opacity": 100,
-      "card_corner_radius": 0,
+      "card_corner_radius": 18,
       "card_shadow_opacity": 0,
       "card_shadow_horizontal_offset": 0,
       "card_shadow_vertical_offset": 4,
@@ -514,9 +514,9 @@
       "text_boxes_shadow_horizontal_offset": 0,
       "text_boxes_shadow_vertical_offset": 4,
       "text_boxes_shadow_blur": 5,
-      "media_border_thickness": 2,
+      "media_border_thickness": 0,
       "media_border_opacity": 100,
-      "media_radius": 0,
+      "media_radius": 16,
       "media_shadow_opacity": 0,
       "media_shadow_horizontal_offset": 0,
       "media_shadow_vertical_offset": 4,
@@ -538,7 +538,7 @@
       "badge_corner_radius": 0,
       "sale_badge_color_scheme": "scheme-4",
       "sold_out_badge_color_scheme": "scheme-1",
-      "brand_headline": "Nibb's Shop",
+      "brand_headline": "",
       "brand_description": "<p>Big snacks. Tiny boss.</p>",
       "brand_image_width": 100,
       "social_twitter_link": "",

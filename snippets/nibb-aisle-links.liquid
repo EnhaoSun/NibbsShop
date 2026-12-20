@@ -1,31 +1,19 @@
 {%- liquid
-  assign names = 'Chips & Crisps|Cookies & Wafers|Candy & Gummies|Chocolate|Mochi & Sweets|Sips' | split: '|'
+  assign names = 'Chips|Cookies|Candy|Chocolate|Mochi|Drinks' | split: '|'
   assign handles = 'chips-crisps|cookies-wafers|candy-gummies|chocolate|mochi-sweets|sips' | split: '|'
   assign terms = 'chips|cookies|candy|chocolate|mochi|drinks' | split: '|'
-  assign colors = '#FFC21A|#C97B3F|#FF7A59|#7A4439|#8BC34A|#80C8F6' | split: '|'
 -%}
 {% if tabs %}<a href="{{ routes.all_products_collection_url }}" {% if collection.handle == 'all' %}aria-current="page"{% endif %}>All snacks</a>{% endif %}
 {% for name in names %}
   {% assign handle = handles[forloop.index0] %}
   {% assign aisle = collections[handle] %}
   {% assign term = terms[forloop.index0] | url_encode %}
-  {% assign sample_color = colors[forloop.index0] %}
   {% assign destination = routes.search_url | append: '?type=product&q=' | append: term %}
   {% if aisle != blank %}{% assign destination = aisle.url %}{% endif %}
   {% if tabs %}
     <a href="{{ destination }}" {% if collection.handle == handle %}aria-current="page"{% endif %}>{{ name }}</a>
   {% else %}
-    <a class="nibb-aisle" href="{{ destination }}">
-      <span class="nibb-aisle__label">{{ name }}</span>
-      <span class="nibb-aisle__peek" aria-hidden="true">
-        {% if aisle.products.first != blank %}
-          {% render 'nibb-product-image', item: aisle.products.first %}
-        {% else %}
-          {% render 'nibb-pack', title: name, color: sample_color %}
-        {% endif %}
-      </span>
-      {% if aisle != blank %}<span class="nibb-mono nibb-aisle__count">{{ aisle.products_count }} items</span>{% endif %}
-      <span class="nibb-aisle__arrow" aria-hidden="true">→</span>
-    </a>
+    {% assign photo = forloop.index0 | prepend: 'nibb-category-' | append: '.webp' %}
+    <a href="{{ destination }}"><img src="{{ photo | asset_url }}" alt="" width="360" height="360" loading="lazy">{{ name }}</a>
   {% endif %}
 {% endfor %}

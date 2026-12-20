@@ -1,15 +1,22 @@
 <article class="nibb-card">
-  {% if item != blank %}<a class="nibb-card__photo" href="{{ item.url }}">{% else %}<div class="nibb-card__photo">{% endif %}
-    {% if item == blank %}<span class="nibb-tag">Preview</span>{% endif %}
-    {% render 'nibb-product-image', item: item, sample_title: sample_title, sample_color: sample_color %}
-  {% if item != blank %}</a>{% else %}</div>{% endif %}
+  {% if item != blank %}
+    <a class="nibb-card__photo" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
+      {% render 'nibb-product-image', item: item %}
+      {% if item.images[1] != blank %}
+        {{ item.images[1] | image_url: width: 720 | image_tag: widths: '240,360,540,720', sizes: '(max-width:749px) 45vw, 22vw', class: 'nibb-alt', loading: 'lazy', alt: '' }}
+      {% endif %}
+    </a>
+  {% else %}
+    {% assign photo = sample_index | default: 0 | prepend: 'nibb-category-' | append: '.webp' %}
+    <div class="nibb-card__photo"><img src="{{ photo | asset_url }}" alt="" width="360" height="360" loading="lazy"><span class="nibb-tag">Preview</span></div>
+  {% endif %}
   <div class="nibb-card__info">
     <div>
       <h3>{% if item != blank %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ sample_title | escape }}{% endif %}</h3>
       {% if item != blank %}
-        {% if item.type != blank %}<p class="nibb-mono">{{ item.type | escape }}</p>{% endif %}
+        {% if item.type != blank %}<p>{{ item.type | escape }}</p>{% endif %}
         {% render 'price', product: item %}
-      {% else %}<p class="nibb-mono">Design preview · not for sale</p>{% endif %}
+      {% else %}<p>Sample · Not for sale</p>{% endif %}
     </div>
     {% render 'nibb-quick-add', item: item, compact: true, form_id: form_id %}
   </div>
