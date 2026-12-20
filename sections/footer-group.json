@@ -11,15 +11,22 @@
             "heading": "Explore",
             "menu": "footer"
           }
+        },
+        "brand": {
+          "type": "brand_information",
+          "settings": {
+            "show_social": false
+          }
         }
       },
       "block_order": [
+        "brand",
         "links"
       ],
       "settings": {
         "color_scheme": "scheme-3",
         "newsletter_enable": true,
-        "newsletter_heading": "Join the WowSnack! Club",
+        "newsletter_heading": "A little note from Nibb",
         "enable_follow_on_shop": false,
         "show_social": true,
         "enable_country_selector": true,

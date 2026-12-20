@@ -5,7 +5,11 @@
   {% render 'meta-tags' %}
 {%- enddoc -%}
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  assign storefront_brand = settings.wow_brand_name | default: "Nibb's Shop"
+  assign og_title = page_title | default: storefront_brand
+  if request.page_type == 'index'
+    assign og_title = storefront_brand | append: ' — Little Snack Shop'
+  endif
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
@@ -19,7 +23,7 @@
   endif
 %}
 
-<meta property="og:site_name" content="{{ shop.name }}">
+<meta property="og:site_name" content="{{ storefront_brand | escape }}">
 <meta property="og:url" content="{{ og_url }}">
 <meta property="og:title" content="{{ og_title | escape }}">
 <meta property="og:type" content="{{ og_type }}">

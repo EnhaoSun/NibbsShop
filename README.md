@@ -1,3 +1,24 @@
+# Nibb's Shop
+
+A playful, photography-led Shopify Online Store 2.0 snack shop built on Dawn. Nibb is the cream-coloured hamster shopkeeper with a red bucket hat. The repository name remains Wowsnack to preserve existing integrations.
+
+## Brand assets
+
+All four supplied reference assets are bundled locally in `assets/`:
+
+- `nibb-hero-desktop.webp` — desktop campaign, 1344 × 756
+- `nibb-hero-mobile.webp` — mobile campaign, 756 × 1344
+- `nibb-mascot.webp` — transparent character, 1024 × 1024
+- `nibb-logo.webp` — transparent brand mark, 1024 × 1024
+
+The existing Dawn product, cart, search, localization and checkout integrations are kept. Default homepage uses the responsive picture, snack categories, featured actual products (clearly labelled design samples only when the collection is empty), new arrivals and Nibb's story. Video and delivery-information sections are retained but disabled until their content is ready. Prices, inventory and real product data are managed in Shopify, not hardcoded in the theme.
+
+## Preview / publish
+
+Use Shopify CLI (`shopify theme dev --store <store>`) or the Shopify Theme GitHub integration to preview the branch. Review real catalog data, food labels, shipping and checkout settings before enabling sales. The Shopify admin store name and existing merchant-uploaded logos/images are not changed by this repository update; theme settings may override bundled assets. No live theme is published by this commit alone.
+
+## Base theme
+
 # Dawn
 
 [![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)

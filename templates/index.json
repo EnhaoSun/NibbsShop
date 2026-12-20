@@ -3,11 +3,11 @@
     "wow_hero": {
       "type": "wow-hero",
       "settings": {
-        "eyebrow": "Pop & Play × ASMR",
-        "heading": "CRUNCH.\nSIP.",
-        "heading_accent": "REPEAT.",
-        "description": "Imported snacks, fizzy drinks and bold flavours for every mood.",
-        "button_label": "Shop All Snacks",
+        "eyebrow": "Meet Nibb",
+        "heading": "Little shop.\nBig",
+        "heading_accent": "cravings.",
+        "description": "Discover crunchy bites, sweet treats and fun flavours handpicked by your tiny shopkeeper.",
+        "button_label": "Explore the shop",
         "show_strip": false
       }
     },
@@ -20,7 +20,7 @@
             "label": "Crunchy",
             "search_term": "chips",
             "art": "crunchy",
-            "color": "#FFB9A5"
+            "color": "#F3C77E"
           }
         },
         "sweet": {
@@ -29,7 +29,7 @@
             "label": "Sweet",
             "search_term": "candy",
             "art": "sweet",
-            "color": "#FFB4C7"
+            "color": "#F3C5C6"
           }
         },
         "drinks": {
@@ -38,7 +38,7 @@
             "label": "Drinks",
             "search_term": "drink",
             "art": "drinks",
-            "color": "#B8E5CC"
+            "color": "#C9DFC9"
           }
         },
         "spicy": {
@@ -47,7 +47,7 @@
             "label": "Spicy",
             "search_term": "noodles",
             "art": "spicy",
-            "color": "#FFDA90"
+            "color": "#F6D6B2"
           }
         }
       },
@@ -58,14 +58,15 @@
         "spicy"
       ],
       "settings": {
-        "heading": "",
-        "eyebrow": ""
+        "heading": "Browse the shelves",
+        "eyebrow": "",
+        "all_label": "All snacks"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Featured Snacks",
+        "title": "Nibb’s picks",
         "heading_size": "h1",
         "description": "",
         "show_description": false,
@@ -75,7 +76,7 @@
         "columns_desktop": 4,
         "color_scheme": "scheme-1",
         "full_width": false,
-        "show_view_all": true,
+        "show_view_all": false,
         "view_all_style": "solid",
         "enable_desktop_slider": false,
         "swipe_on_mobile": false,
@@ -86,8 +87,8 @@
         "show_rating": false,
         "quick_add": "standard",
         "columns_mobile": "2",
-        "padding_top": 16,
-        "padding_bottom": 16,
+        "padding_top": 32,
+        "padding_bottom": 32,
         "wow_show_samples": true,
         "wow_show_header_link": true
       }
@@ -126,12 +127,18 @@
         "heading": "ASMR Moments",
         "eyebrow": "",
         "description": "Crunchy sounds. Fizzy sips. Satisfying bites.",
-        "show_sample_clips": true
-      }
+        "show_sample_clips": false
+      },
+      "disabled": true
     },
     "wow_new": {
       "type": "wow-new-arrivals",
-      "settings": {}
+      "settings": {
+        "eyebrow": "Fresh stock",
+        "heading": "Something new to nibble.",
+        "description": "Explore the latest additions to the shop.",
+        "button_label": "See what’s new"
+      }
     },
     "wow_perks": {
       "type": "wow-perks",
@@ -166,6 +173,11 @@
         "delivery",
         "checkout"
       ],
+      "settings": {},
+      "disabled": true
+    },
+    "nibb_story": {
+      "type": "nibb-story",
       "settings": {}
     }
   },
@@ -173,8 +185,9 @@
     "wow_hero",
     "wow_categories",
     "featured_collection",
-    "wow_videos",
     "wow_new",
+    "nibb_story",
+    "wow_videos",
     "wow_perks"
   ]
 }

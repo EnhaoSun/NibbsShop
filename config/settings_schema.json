@@ -14,8 +14,8 @@
         "type": "text",
         "id": "wow_brand_name",
         "label": "Storefront wordmark",
-        "default": "WowSnack!",
-        "info": "Displayed when no logo is uploaded."
+        "default": "Nibb's Shop",
+        "info": "Displayed beside the bundled Nibb logo when no custom logo is uploaded."
       },
       {
         "type": "image_picker",
