@@ -11,7 +11,16 @@ All four supplied reference assets are bundled locally in `assets/`:
 - `nibb-mascot.webp` — transparent character, 1024 × 1024
 - `nibb-logo.webp` — transparent brand mark, 1024 × 1024
 
-The existing Dawn product, cart, search, localization and checkout integrations are kept. Default homepage uses the responsive picture, snack categories, featured actual products (clearly labelled design samples only when the collection is empty), new arrivals and Nibb's story. Video and delivery-information sections are retained but disabled until their content is ready. Prices, inventory and real product data are managed in Shopify, not hardcoded in the theme.
+## Cobalt Counter design (2026-12-20)
+
+Implemented the supplied Nibb’s Shop design: cobalt / paper / ink / cherry and lime, condensed Archivo headlines, Instrument Sans text, DM Mono labels, hard-edged borders and shadows. The new homepage has Counter, Just In, Aisles, Top of the Week, Video, Nibb’s Picks, Boxes, and Meet the Boss. The cart, search, collection and product pages continue to use Dawn’s native commerce flow.
+
+- Hero uses the supplied design cutout `nibb-counter-cutout.png`. The four previously supplied brand WebP assets are retained.
+- Fonts are hosted locally; see `NIBB-FONT-LICENSES.md`.
+- Set real collections in each shelf section. New arrivals and rankings use their selected collection order; without that configuration actual products use neutral headings. Boxes are hidden when a live catalog contains no configured bundle collection.
+- Illustrative packs in an empty catalog are marked preview, with no price or buy action. Actual product images and Shopify prices appear when available. Real video blocks can be enabled in the theme editor; they are initially disabled.
+- Aisle names link to matching collections when available and to product searches otherwise. Set explicit collection or link in the section editor to override.
+- Food information, inventory, variant choice, search, checkout and payments remain Shopify-backed.
 
 ## Preview / publish
 

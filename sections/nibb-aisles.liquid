@@ -1,0 +1,38 @@
+<section class="nibb-aisles" id="nibb-aisles" aria-labelledby="nibb-aisle-heading-{{ section.id }}">
+  <div class="nibb-section-head nibb-wrap">
+    <h2 class="nibb-display" id="nibb-aisle-heading-{{ section.id }}">The aisles</h2>
+    <p>Six shelves, one counter. Find the flavour you're craving.</p>
+  </div>
+  <div class="nibb-aisle-list">
+    {% if section.blocks.size > 0 %}
+      {% for block in section.blocks %}
+        {% assign aisle = block.settings.collection %}
+        {% assign label = block.settings.label | default: aisle.title %}
+        {% assign destination = block.settings.link | default: aisle.url | default: routes.all_products_collection_url %}
+        <a class="nibb-aisle" href="{{ destination }}" {{ block.shopify_attributes }}>
+          <span class="nibb-aisle__label">{{ label | escape }}</span>
+          {% if aisle.products.first != blank %}<span class="nibb-aisle__peek" aria-hidden="true">{% render 'nibb-product-image', item: aisle.products.first %}</span>{% endif %}
+          {% if aisle != blank %}<span class="nibb-mono nibb-aisle__count">{{ aisle.products_count }} items</span>{% endif %}
+          <span class="nibb-aisle__arrow" aria-hidden="true">→</span>
+        </a>
+      {% endfor %}
+    {% else %}
+      {% render 'nibb-aisle-links' %}
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Nibb · The aisles",
+  "max_blocks": 8,
+  "blocks": [
+    { "type": "aisle", "name": "Aisle", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Snacks" },
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "url", "id": "link", "label": "Custom link (optional)" }
+    ] }
+  ],
+  "settings": [],
+  "presets": [{ "name": "Nibb · The aisles" }]
+}
+{% endschema %}

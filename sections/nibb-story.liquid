@@ -1,26 +1,16 @@
-<section class="wow-wrap wow-section" aria-labelledby="NibbStory-{{ section.id }}">
-  <div class="nibb-story">
-    <div class="nibb-story__portrait">
-      <img src="{{ 'nibb-mascot.webp' | asset_url }}" width="1024" height="1024" alt="Nibb wearing his signature red hat" loading="lazy">
-    </div>
+<section class="nibb-story" id="nibb-story" aria-labelledby="NibbStory-{{ section.id }}">
+  <div class="nibb-wrap nibb-story__layout">
     <div class="nibb-story__copy">
-      <h2 class="wow-title" id="NibbStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <h2 class="nibb-display" id="NibbStory-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
       <p>{{ section.settings.description | escape }}</p>
-      {% if section.settings.button_label != blank %}
-        <a class="wow-btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} <span aria-hidden="true">→</span></a>
-      {% endif %}
+      {% if section.settings.button_label != blank %}<a class="nibb-button nibb-button--outline" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} ↗</a>{% endif %}
     </div>
+    <picture class="nibb-story__portrait">
+      <source media="(max-width: 749px)" srcset="{{ 'nibb-hero-mobile.webp' | asset_url }}">
+      <img src="{{ 'nibb-hero-desktop.webp' | asset_url }}" width="1344" height="756" alt="Nibb in his miniature snack shop, behind the counter" loading="lazy">
+    </picture>
   </div>
 </section>
 {% schema %}
-{
-  "name": "Nibb · Meet the boss",
-  "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Meet your tiny shopkeeper." },
-    { "type": "textarea", "id": "description", "label": "Story", "default": "Nibb has a little shop and a big love for snacks. From crispy bites to sweet surprises, every new flavour is another adventure." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Browse the shelves" },
-    { "type": "url", "id": "button_link", "label": "Button link" }
-  ],
-  "presets": [{ "name": "Nibb · Meet the boss" }]
-}
+{"name":"Nibb · Meet the boss","settings":[{"type":"text","id":"heading","label":"Heading","default":"Meet the boss."},{"type":"textarea","id":"description","label":"Story","default":"Meet Nibb. A tiny shopkeeper with very big opinions about snacks. He checks the shelves, stocks the good stuff, and might sneak a bite when nobody’s looking."},{"type":"text","id":"button_label","label":"Button label","default":"Explore the shop"},{"type":"url","id":"button_link","label":"Button link"}],"presets":[{"name":"Nibb · Meet the boss"}]}
 {% endschema %}

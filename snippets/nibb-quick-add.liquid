@@ -1,0 +1,19 @@
+{% if item != blank %}
+  {% if item.available and item.has_only_default_variant and item.selected_or_first_available_variant.quantity_rule.min == 1 and item.selected_or_first_available_variant.quantity_rule.increment == 1 %}
+    <product-form class="nibb-quick-add">
+      <div class="product-form__error-message-wrapper" role="alert" hidden><span class="product-form__error-message"></span></div>
+      {% form 'product', item, id: form_id, class: 'form' %}
+        <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}" class="product-variant-id">
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" name="add" class="nibb-button{% if compact %} nibb-plus{% endif %}" aria-label="Add {{ item.title | escape }} to bag">
+          <span>{% if compact %}+{% else %}Add to bag{% endif %}</span>
+          {% render 'loading-spinner' %}
+        </button>
+      {% endform %}
+    </product-form>
+  {% elsif item.available %}
+    <a class="nibb-button nibb-button--outline{% if compact %} nibb-plus{% endif %}" href="{{ item.url }}" aria-label="Choose options for {{ item.title | escape }}">{% if compact %}+{% else %}Choose options{% endif %}</a>
+  {% else %}
+    <span class="nibb-unavailable">Sold out</span>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,5 @@
+<a href="{{ routes.all_products_collection_url }}">Shop</a>
+<a href="{{ routes.root_url }}#nibb-fresh">Just in</a>
+<a href="{{ routes.root_url }}#nibb-picks">Nibb's picks</a>
+{% if collections.bundles.products_count > 0 or collections.all.products_count == 0 %}<a href="{{ routes.root_url }}#nibb-bundles">Boxes</a>{% endif %}
+<a href="{{ routes.root_url }}#nibb-story">Meet Nibb</a>

@@ -1,0 +1,11 @@
+{% comment %}Illustrative packaging from the supplied design; used only when there is no product photograph. Never represents a verified sale item.{% endcomment %}
+<div class="nibb-pack" style="--pack-color:{{ color | default: '#FFC21A' }}">
+  <div class="nibb-pack__bag"></div>
+  <div class="nibb-pack__label">
+    <img src="{{ 'nibb-logo.webp' | asset_url }}" width="1024" height="1024" alt="" loading="lazy">
+    <small>NIBB'S SHOP</small>
+    <strong>{{ title | default: 'Snack' | escape }}</strong>
+    <em>SNACKS</em>
+  </div>
+  <small class="nibb-pack__foot">ILLUSTRATION</small>
+</div>

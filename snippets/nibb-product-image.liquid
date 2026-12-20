@@ -1,0 +1,5 @@
+{% if item.featured_image != blank %}
+  {{ item.featured_image | image_url: width: 900 | image_tag: widths: '160, 240, 360, 540, 720, 900', sizes: '(max-width: 749px) 65vw, 25vw', loading: 'lazy', class: 'nibb-real-pack' }}
+{% else %}
+  {% render 'nibb-pack', title: item.title | default: sample_title, color: sample_color %}
+{% endif %}

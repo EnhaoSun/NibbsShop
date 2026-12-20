@@ -1,96 +1,25 @@
 {
   "sections": {
-    "wow_hero": {
-      "type": "wow-hero",
+    "counter": {
+      "type": "nibb-counter",
+      "settings": {}
+    },
+    "fresh": {
+      "type": "nibb-shelf",
       "settings": {
-        "eyebrow": "Meet Nibb",
-        "heading": "Little shop.\nBig",
-        "heading_accent": "cravings.",
-        "description": "Discover crunchy bites, sweet treats and fun flavours handpicked by your tiny shopkeeper.",
-        "button_label": "Explore the shop",
-        "show_strip": false
+        "layout": "fresh",
+        "heading": "Just in."
       }
     },
-    "wow_categories": {
-      "type": "wow-categories",
-      "blocks": {
-        "crunchy": {
-          "type": "category",
-          "settings": {
-            "label": "Crunchy",
-            "search_term": "chips",
-            "art": "crunchy",
-            "color": "#F3C77E"
-          }
-        },
-        "sweet": {
-          "type": "category",
-          "settings": {
-            "label": "Sweet",
-            "search_term": "candy",
-            "art": "sweet",
-            "color": "#F3C5C6"
-          }
-        },
-        "drinks": {
-          "type": "category",
-          "settings": {
-            "label": "Drinks",
-            "search_term": "drink",
-            "art": "drinks",
-            "color": "#C9DFC9"
-          }
-        },
-        "spicy": {
-          "type": "category",
-          "settings": {
-            "label": "Spicy",
-            "search_term": "noodles",
-            "art": "spicy",
-            "color": "#F6D6B2"
-          }
-        }
-      },
-      "block_order": [
-        "crunchy",
-        "sweet",
-        "drinks",
-        "spicy"
-      ],
-      "settings": {
-        "heading": "Browse the shelves",
-        "eyebrow": "",
-        "all_label": "All snacks"
-      }
+    "aisles": {
+      "type": "nibb-aisles",
+      "settings": {}
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "rank": {
+      "type": "nibb-shelf",
       "settings": {
-        "title": "Nibb’s picks",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": false,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "padding_top": 32,
-        "padding_bottom": 32,
-        "wow_show_samples": true,
-        "wow_show_header_link": true
+        "layout": "rank",
+        "heading": "Top of the week."
       }
     },
     "wow_videos": {
@@ -124,57 +53,26 @@
         "sweet"
       ],
       "settings": {
-        "heading": "ASMR Moments",
+        "heading": "Seen in the video.",
         "eyebrow": "",
         "description": "Crunchy sounds. Fizzy sips. Satisfying bites.",
         "show_sample_clips": false
       },
       "disabled": true
     },
-    "wow_new": {
-      "type": "wow-new-arrivals",
+    "picks": {
+      "type": "nibb-shelf",
       "settings": {
-        "eyebrow": "Fresh stock",
-        "heading": "Something new to nibble.",
-        "description": "Explore the latest additions to the shop.",
-        "button_label": "See what’s new"
+        "layout": "picks",
+        "heading": "Nibb’s picks."
       }
     },
-    "wow_perks": {
-      "type": "wow-perks",
-      "blocks": {
-        "flavours": {
-          "type": "perk",
-          "settings": {
-            "icon": "globe",
-            "heading": "Discover new flavours",
-            "description": "Something for every craving"
-          }
-        },
-        "delivery": {
-          "type": "perk",
-          "settings": {
-            "icon": "truck",
-            "heading": "Delivery options",
-            "description": "See options at checkout"
-          }
-        },
-        "checkout": {
-          "type": "perk",
-          "settings": {
-            "icon": "shield",
-            "heading": "Shopify checkout",
-            "description": "Shop with confidence"
-          }
-        }
-      },
-      "block_order": [
-        "flavours",
-        "delivery",
-        "checkout"
-      ],
-      "settings": {},
-      "disabled": true
+    "bundles": {
+      "type": "nibb-shelf",
+      "settings": {
+        "layout": "bundles",
+        "heading": "Boxes, sorted."
+      }
     },
     "nibb_story": {
       "type": "nibb-story",
@@ -182,12 +80,13 @@
     }
   },
   "order": [
-    "wow_hero",
-    "wow_categories",
-    "featured_collection",
-    "wow_new",
-    "nibb_story",
+    "counter",
+    "fresh",
+    "aisles",
+    "rank",
     "wow_videos",
-    "wow_perks"
+    "picks",
+    "bundles",
+    "nibb_story"
   ]
 }

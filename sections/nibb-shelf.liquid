@@ -1,0 +1,85 @@
+{%- liquid
+  assign mode = section.settings.layout
+  assign shelf = section.settings.collection
+  assign all_goods = collections.all
+  if shelf == blank
+    if mode == 'bundles'
+      assign shelf = collections.bundles
+    else
+      assign shelf = all_goods
+    endif
+  endif
+  assign shelf_count = shelf.products_count | default: 0
+  assign show_shelf = true
+  if mode == 'bundles' and all_goods.products_count > 0 and shelf_count == 0
+    assign show_shelf = false
+  endif
+  assign names = 'Sea Salt Crunch|Sour Peach Gummies|Brown Butter Cookies|Matcha Mochi|Choco Bites' | split: '|'
+  assign colors = '#FFC21A|#FF7A59|#C97B3F|#8BC34A|#E6C19B' | split: '|'
+  assign heading = section.settings.heading
+  if mode == 'rank' and section.settings.collection == blank and shelf_count > 0
+    assign heading = 'From the shelves'
+  endif
+  if mode == 'fresh' and section.settings.collection == blank and shelf_count > 0
+    assign heading = 'Explore the shelves'
+  endif
+  assign count = 4
+  if mode == 'rank'
+    assign count = 5
+  elsif mode == 'bundles'
+    assign count = 3
+    assign names = 'The Crunch Box|The Sweet Box|The Surprise Box' | split: '|'
+    assign colors = '#FFC21A|#F6A2C0|#E6FF4D' | split: '|'
+  endif
+  if shelf_count > 0
+    assign count = shelf.products.size | at_most: count
+  endif
+-%}
+{% if show_shelf %}
+<section class="nibb-shelf nibb-shelf--{{ mode }}" id="nibb-{{ mode }}" aria-labelledby="nibb-shelf-{{ section.id }}">
+  <div class="nibb-wrap">
+    <div class="nibb-section-head">
+      <h2 class="nibb-display" id="nibb-shelf-{{ section.id }}">{{ heading | escape }}</h2>
+      <a class="nibb-text-link" href="{{ shelf.url | default: routes.all_products_collection_url }}">Browse all <span aria-hidden="true">↗</span></a>
+    </div>
+    {% if mode == 'picks' %}
+    <div class="nibb-picks-layout">
+      <div class="nibb-picks-boss"><img src="{{ 'nibb-counter-cutout.png' | asset_url }}" width="536" height="778" loading="lazy" alt="Nibb, the shopkeeper"><span class="nibb-picks-sign nibb-mono">Nibb approved</span></div>
+    {% endif %}
+    <div class="nibb-shelf__grid">
+      {% for i in (1..count) %}
+        {% assign index = forloop.index0 %}
+        {% assign item = shelf.products[index] %}
+        {% assign sample_title = names[index] %}
+        {% assign sample_color = colors[index] %}
+        {% assign form_id = section.id | append: '-' | append: i %}
+        {% if mode == 'rank' and forloop.first %}
+          <div class="nibb-rank-lead">
+            {% if section.settings.collection != blank or shelf_count == 0 %}<span class="nibb-rank-number" aria-hidden="true">1</span>{% endif %}
+            {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
+          </div>
+        {% elsif mode == 'rank' or mode == 'picks' %}
+          <div class="nibb-shelf-line">
+            {% if mode == 'rank' and section.settings.collection != blank or mode == 'rank' and shelf_count == 0 %}<span class="nibb-line-number nibb-mono">{{ i | prepend: '0' }}</span>{% endif %}
+            {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
+          </div>
+        {% else %}
+          {% render 'nibb-card', item: item, sample_title: sample_title, sample_color: sample_color, form_id: form_id %}
+        {% endif %}
+      {% endfor %}
+    </div>
+    {% if mode == 'picks' %}</div>{% endif %}
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Nibb · Snack shelf",
+  "settings": [
+    {"type":"select","id":"layout","label":"Layout","default":"fresh","options":[{"value":"fresh","label":"New arrivals"},{"value":"rank","label":"Top picks"},{"value":"picks","label":"Nibb's picks"},{"value":"bundles","label":"Boxes"}]},
+    {"type":"text","id":"heading","label":"Heading","default":"Just in"},
+    {"type":"collection","id":"collection","label":"Collection (set manual order for rankings)"}
+  ],
+  "presets":[{"name":"Nibb · Snack shelf"}]
+}
+{% endschema %}

@@ -141,7 +141,7 @@
           {%- endif -%}
         {%- endunless -%}
         {%- if search.results_count == 0 and search.filters == empty -%}
-          <p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          <div class="nibb-search-empty"><img class="nibb-empty-mascot" src="{{ 'nibb-mascot.webp' | asset_url }}" alt="" width="1024" height="1024" loading="lazy"><p role="status">{{ 'templates.search.no_results' | t: terms: search.terms }}</p><a class="nibb-button" href="{{ routes.all_products_collection_url }}">Browse the shelves</a></div>
         {%- endif -%}
       {%- endif -%}
     </div>
@@ -527,3 +527,4 @@
   ]
 }
 {% endschema %}
+
