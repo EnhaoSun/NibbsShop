@@ -11,10 +11,10 @@
 
 <div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
   <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
-    <div class="collection-hero__text-wrapper"><nav class="nibb-mono nibb-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / <span>{{ collection.title | escape }}</span></nav>
+    <div class="collection-hero__text-wrapper"><nav class="nibb-mono nibb-breadcrumb" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}</a>{% unless collection.handle == 'all' %} / <a href="{{ routes.all_products_collection_url }}">{% if request.locale.iso_code == 'hu' %}Összes nasi{% else %}All snacks{% endif %}</a>{% endunless %}</nav>
       <h1 class="collection-hero__title">
         <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {% if collection.handle == 'all' %}The shelves.{% else %}{{ collection.title | escape }}{% endif %}
+        {% if collection.handle == 'all' %}{% if request.locale.iso_code == 'hu' %}Összes nasi{% else %}All snacks{% endif %}{% else %}{{ collection.title | escape }}{% endif %}
       </h1>
 
       {%- if section.settings.show_collection_description -%}

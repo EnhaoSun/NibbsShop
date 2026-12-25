@@ -1,0 +1,53 @@
+{% comment %}Backup for categories without an Online Store publication. Only public products are considered.{% endcomment %}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{% liquid
+  case category
+    when 'chips-savoury'
+      assign types = 'Chips'
+    when 'cookies-biscuits'
+      assign types = 'Cookies|Biscuits'
+    when 'candy-gummies'
+      assign types = 'Candy'
+    else
+      assign types = category | capitalize
+  endcase
+  assign types = types | split: '|'
+  assign total = 0
+%}
+{% paginate collection.products by 250 %}
+  {% capture tiles %}
+    {% for snack in collection.products %}
+      {% if types contains snack.type %}
+        {% assign total = total | plus: 1 %}
+        {% assign card_id = 'Snack-backup-' | append: snack.id %}
+        <li>{% render 'nibb-card', item: snack, form_id: card_id %}</li>
+      {% endif %}
+    {% endfor %}
+  {% endcapture %}
+  <div class="nibb-wrap">
+    <nav class="nibb-breadcrumb"><a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}</a> / <a href="{{ routes.all_products_collection_url }}">{% if request.locale.iso_code == 'hu' %}Összes nasi{% else %}All snacks{% endif %}</a></nav>
+    <h1 class="nibb-display">{% render 'nibb-aisle-links', heading: category %}</h1>
+  </div>
+  <nav class="nibb-collection-tabs nibb-wrap" aria-label="Snack categories">{% render 'nibb-aisle-links', tabs: true, active: category %}</nav>
+  <div class="nibb-wrap nibb-backup">
+    <form method="get" action="{{ routes.all_products_collection_url }}">
+      <input type="hidden" name="view" value="{{ category | escape }}">
+      <label for="SnackSort">{{ 'products.facets.sort_by_label' | t }}</label>
+      {% assign sorting = collection.sort_by | default: collection.default_sort_by %}
+      <select id="SnackSort" name="sort_by">
+        {% for option in collection.sort_options %}
+          <option value="{{ option.value | escape }}"{% if option.value == sorting %} selected{% endif %}>{{ option.name | escape }}</option>
+        {% endfor %}
+      </select>
+      <button class="nibb-button" type="submit">{{ 'products.facets.apply' | t }}</button>
+      <span>{{ 'products.facets.product_count_simple' | t: count: total }}</span>
+    </form>
+    {% if total > 0 %}
+      <ul class="nibb-shelf__grid list-unstyled" role="list">{{ tiles }}</ul>
+    {% else %}
+      <p>{{ 'sections.collection_template.empty' | t }}</p>
+    {% endif %}
+    {% if paginate.pages > 1 %}{% render 'pagination', paginate: paginate %}{% endif %}
+  </div>
+{% endpaginate %}

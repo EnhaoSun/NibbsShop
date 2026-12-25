@@ -168,7 +168,11 @@
                       style="--animation-order: {{ forloop.index }};"
                     {% endif %}
                   >
-                    {% render 'card-product',
+                    {% if section.settings.quick_add == 'standard' %}
+{% assign card_id = 'Snack-' | append: section.id | append: '-' | append: product.id %}
+            {% render 'nibb-card', item: product, form_id: card_id %}
+{% else %}
+{% render 'card-product',
                       card_product: product,
                       media_aspect_ratio: section.settings.image_ratio,
                       image_shape: section.settings.image_shape,
@@ -181,6 +185,7 @@
                       section_id: section.id,
                       product_view_context: 'collection'
                     %}
+{% endif %}
                   </li>
                   {%- assign skip_card_product_styles = true -%}
                 {%- endfor -%}

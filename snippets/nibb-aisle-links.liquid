@@ -1,17 +1,24 @@
 {%- liquid
   assign names = 'Chips|Cookies|Candy|Chocolate|Mochi|Drinks' | split: '|'
-  assign handles = 'chips-crisps|cookies-wafers|candy-gummies|chocolate|mochi-sweets|sips' | split: '|'
-  assign terms = 'chips|cookies|candy|chocolate|mochi|drinks' | split: '|'
+  assign handles = 'chips-savoury|cookies-biscuits|candy-gummies|chocolate|mochi|drinks' | split: '|'
+  assign all_label = 'All snacks'
+  if request.locale.iso_code == 'hu'
+    assign all_label = 'Összes nasi'
+    assign names = 'Chipszek|Kekszek|Cukorkák|Csokoládé|Mocsi|Italok' | split: '|'
+  endif
 -%}
-{% if tabs %}<a href="{{ routes.all_products_collection_url }}" {% if collection.handle == 'all' %}aria-current="page"{% endif %}>All snacks</a>{% endif %}
+{% if tabs %}<a href="{{ routes.all_products_collection_url }}" {% if collection.handle == 'all' and active == blank %}aria-current="page"{% endif %}>{{ all_label }}</a>{% endif %}
 {% for name in names %}
   {% assign handle = handles[forloop.index0] %}
   {% assign aisle = collections[handle] %}
-  {% assign term = terms[forloop.index0] | url_encode %}
-  {% assign destination = routes.search_url | append: '?type=product&q=' | append: term %}
-  {% assign destination = aisle.url | default: destination %}
+  {% if heading != blank %}
+    {% if heading == handle %}{{ name }}{% endif %}
+    {% continue %}
+  {% endif %}
+  {% assign backup = routes.all_products_collection_url | append: '?view=' | append: handle %}
+  {% assign destination = aisle.url | default: backup %}
   {% if tabs %}
-    <a href="{{ destination }}" {% if collection.handle == handle %}aria-current="page"{% endif %}>{{ name }}</a>
+    <a href="{{ destination }}" {% if collection.handle == handle or active == handle %}aria-current="page"{% endif %}>{{ name }}</a>
   {% else %}
     {% assign photo = forloop.index0 | prepend: 'nibb-category-' | append: '.webp' %}
     <a href="{{ destination }}"><img src="{{ photo | asset_url }}" alt="" width="360" height="360" loading="lazy">{{ name }}</a>

@@ -76,8 +76,15 @@
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
     <div class="page-width">
       <nav class="wow-breadcrumb quick-add-hidden" aria-label="Breadcrumb">
-        <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
-        <a href="{{ routes.all_products_collection_url }}">Shop snacks</a><span aria-hidden="true">/</span>
+        <a href="{{ routes.root_url }}">{% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}</a><span aria-hidden="true">/</span>
+        <a href="{{ routes.all_products_collection_url }}">{% if request.locale.iso_code == 'hu' %}Összes nasi{% else %}All snacks{% endif %}</a>
+        {% assign aisles = 'chips-savoury|cookies-biscuits|candy-gummies|chocolate|mochi|drinks' | split: '|' %}
+        {% for aisle in product.collections %}
+          {% if aisles contains aisle.handle %}
+            <span aria-hidden="true">/</span><a href="{{ aisle.url }}">{{ aisle.title | escape }}</a>
+            {% break %}
+          {% endif %}
+        {% endfor %}<span aria-hidden="true">/</span>
         <span aria-current="page">{{ product.title | escape }}</span>
       </nav>
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">

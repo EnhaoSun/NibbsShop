@@ -13,7 +13,7 @@ All four supplied reference assets are bundled locally in `assets/`:
 
 ## Snack shop theme
 
-The default header uses the integrated hamster wordmark. The responsive hero uses nibb-snack-wide.webp and nibb-snack-phone.webp. Store copy and the button collection are editable in the counter section. The six food photographs in assets/nibb-category-0.webp through -5.webp represent chips, cookies, candy, chocolate, mochi and drinks. Default links prefer matching collections, falling back to product searches. Custom aisle blocks accept individual images and links.
+The default header uses the integrated hamster wordmark. The responsive hero uses nibb-snack-wide.webp and nibb-snack-phone.webp. Store copy and the button collection are editable in the counter section. The six food photographs in assets/nibb-category-0.webp through -5.webp represent chips, cookies, candy, chocolate, mochi and drinks. Home, collection and search navigation share snippets/nibb-aisle-links.liquid. Publish each collection to Online Store to show its link. Unpublished collections use alternate /collections/all?view=… templates filtered by product type. The fallback counts matches within a 250-product page. Prefer native collections for larger inventories and full facets. Custom aisle blocks accept individual images and links.
 
 Set the new-in, nibbs-picks and bundles collections or select collections in the editor. Without new-in, the first shelf displays the general catalog. Empty optional shelves stay hidden. The weekly shelf requires a manually curated collection. Sample cards on an empty first shelf have no price or add action. A second product image enables hover preview. The video section remains disabled until clips are ready.
 

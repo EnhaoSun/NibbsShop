@@ -141,3 +141,74 @@ body :is(h1,h2,h3,h4,.h1,.h2,.h3){letter-spacing:0;font-family:var(--n-title);fo
  .nibb-shelf,.snack-cats{padding-block:25px}
 }
 @media(max-width:359px){.header .header__icons .header__icon{width:38px}.snack-intro p{display:none}.snack-intro .nibb-button{margin-top:12px}}
+
+/* Align catalog, product and bag with the home shelves. */
+#MainContent :is(.page-width,.nibb-collection-tabs):not(.page-width--narrow) {
+  max-width:1512px;
+  padding-inline:var(--gutter);
+  margin-inline:auto;
+}
+#MainContent .page-width .page-width {padding-inline:0}
+#MainContent .collection-hero__inner {padding-block:0}
+#MainContent :is(.wow-breadcrumb,.nibb-breadcrumb) {
+  display:flex;align-items:center;gap:8px;min-width:0;
+  font:600 14px/1.5 var(--n-body);color:var(--muted);margin:18px 0;
+}
+#MainContent :is(.wow-breadcrumb,.nibb-breadcrumb) a {color:inherit;margin:0;text-underline-offset:3px;flex:none}
+.wow-breadcrumb [aria-current] {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#MainContent .nibb-collection-tabs {flex-wrap:wrap;gap:8px;padding-block:18px 0;overflow:visible}
+#MainContent .nibb-collection-tabs a {display:inline-flex;align-items:center;min-height:44px;font:700 16px/1.25 var(--n-body)}
+.nibb-collection-tabs a:focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+#MainContent .template-search__header {margin-bottom:0}
+#MainContent .template-search__search {margin:0 auto 16px}
+#MainContent .template-search__search .search {margin-top:16px}
+#MainContent .template-search .nibb-collection-tabs {padding-bottom:24px}
+#MainContent .template-search--empty {padding-bottom:48px}
+#MainContent .facets-container {border-top:1px solid #e4ecf4;padding-block:16px}
+#MainContent .product-grid {
+  --grid-desktop-horizontal-spacing:clamp(16px,2vw,30px);
+  --grid-desktop-vertical-spacing:36px;
+  --grid-mobile-horizontal-spacing:12px;
+  --grid-mobile-vertical-spacing:24px;
+}
+.nibb-card {height:100%;display:flex;flex-direction:column;color:var(--ink);text-align:left}
+.nibb-card .nibb-card__info {flex:1;align-items:flex-end}
+.nibb-card .nibb-card__info>div {display:flex;flex-direction:column;align-self:stretch;flex:1 1 auto}
+.nibb-card .nibb-card__info .price {margin-top:auto;padding-top:8px;overflow-wrap:anywhere;white-space:normal}
+.nibb-card .nibb-card__info .price__container {margin:0}
+.nibb-card .nibb-plus {border-radius:50%;min-width:44px}
+.nibb-card .nibb-plus:hover {background:#ae1833;color:white}
+#MainContent .product__info-container .price {font-size:24px}
+#MainContent .product__title h1 {color:var(--ink);text-wrap:balance;overflow-wrap:anywhere}
+#MainContent .product__media-item .product-media-container,.thumbnail-list .thumbnail {border-radius:18px;overflow:hidden;background:#f6f9fc}
+#MainContent .product__description {line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+:is(.product-form__submit,.cart__checkout-button,.cart__warnings .button) {
+  --buttons-radius:28px;--buttons-radius-outset:28px;
+  --color-button:207,36,59;--color-button-text:255,255,255;
+  border-radius:28px;font:700 17px/1.25 var(--n-body);min-height:50px;
+}
+:is(cart-items,cart-drawer) .cart-item__image {border-radius:14px;object-fit:contain;background:#f6f9fc}
+:is(cart-items,cart-drawer) .cart-item__name {font:700 17px/1.35 var(--n-body);color:var(--ink);overflow-wrap:anywhere}
+:is(cart-items,cart-drawer,product-info) .quantity {--inputs-radius:24px;--inputs-radius-outset:24px;background:#f1f6fa;border-radius:24px}
+#main-cart-footer .cart__blocks {background:#f6f9fc;border-radius:20px;padding:clamp(16px,3vw,30px)}
+@media(max-width:749px) {
+  #MainContent .nibb-collection-tabs {gap:6px;padding-top:12px}
+  #MainContent .nibb-collection-tabs a {font-size:14px;padding:9px 12px}
+  #MainContent .wow-breadcrumb {flex-wrap:wrap;gap:5px;margin:12px 0}
+  .wow-breadcrumb [aria-current] {display:none}
+  .wow-breadcrumb span:nth-last-child(2) {display:none}
+  .nibb-card .nibb-card__info>div {flex-basis:100%}
+  .nibb-card .nibb-card__info .price {padding-top:0;font-size:16px;flex-wrap:wrap}
+  .nibb-card .nibb-card__info .price-item {margin:0}
+  .nibb-card .nibb-card__info .nibb-unavailable {margin:0}
+  #MainContent .product__title h1 {font-size:28px}
+  #MainContent .product__info-container .price {font-size:21px}
+}
+
+.nibb-backup {padding-block:24px 48px}
+.nibb-backup form {display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #e4ecf4;padding-block:16px;font-size:14px}
+.nibb-backup form span {margin-inline-start:auto}
+.nibb-backup select {max-width:100%;padding:10px;border:1px solid #dae4ed;border-radius:12px;font:inherit;color:inherit;background:white}
+.nibb-backup button {min-height:44px;background:var(--blue);font-size:14px;padding:8px 18px}
+.nibb-backup ul.nibb-shelf__grid {list-style:none;padding:0}
+@media(max-width:989px){.nibb-backup .nibb-shelf__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}

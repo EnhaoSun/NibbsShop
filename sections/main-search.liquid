@@ -1,3 +1,4 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
@@ -145,6 +146,7 @@
         {%- endif -%}
       {%- endif -%}
     </div>
+    <nav class="nibb-collection-tabs nibb-wrap" aria-label="Snack categories">{% render 'nibb-aisle-links', tabs: true %}</nav>
     {%- if search.performed -%}
       {%- if section.settings.enable_sorting
         and section.settings.filter_type == 'vertical'
@@ -271,17 +273,8 @@
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
                         {%- capture product_settings -%}{%- if section.settings.product_show_vendor -%}vendor,{%- endif -%}title,price{%- endcapture -%}
-                        {% render 'card-product',
-                          card_product: item,
-                          media_aspect_ratio: section.settings.image_ratio,
-                          image_shape: section.settings.image_shape,
-                          show_secondary_image: section.settings.show_secondary_image,
-                          show_vendor: section.settings.show_vendor,
-                          show_rating: section.settings.show_rating,
-                          lazy_load: lazy_load,
-                          skip_styles: skip_card_product_styles,
-                          product_view_context: 'search'
-                        %}
+                        {% assign card_id = 'Snack-' | append: section.id | append: '-' | append: item.id %}
+            {% render 'nibb-card', item: item, form_id: card_id %}
                         {%- assign skip_card_product_styles = true -%}
                       {%- when 'article' -%}
                         {% render 'article-card',

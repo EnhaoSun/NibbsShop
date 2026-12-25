@@ -5,7 +5,7 @@
       {% form 'product', item, id: form_id, class: 'form' %}
         <input type="hidden" name="id" value="{{ item.selected_or_first_available_variant.id }}" class="product-variant-id">
         <input type="hidden" name="quantity" value="1">
-        <button type="submit" name="add" class="nibb-button{% if compact %} nibb-plus{% endif %}" aria-label="Add {{ item.title | escape }} to bag">
+        <button type="submit" name="add" class="nibb-button{% if compact %} nibb-plus{% endif %}" aria-label="{{ 'products.product.add_to_cart' | t | escape }} · {{ item.title | escape }}">
           <span>{% if compact %}+{% else %}Add to bag{% endif %}</span>
           {% render 'loading-spinner' %}
         </button>
@@ -14,6 +14,6 @@
   {% elsif item.available %}
     <a class="nibb-button nibb-button--outline{% if compact %} nibb-plus{% endif %}" href="{{ item.url }}" aria-label="Choose options for {{ item.title | escape }}">{% if compact %}+{% else %}Choose options{% endif %}</a>
   {% else %}
-    <span class="nibb-unavailable">Sold out</span>
+    <span class="nibb-unavailable">{{ 'products.product.sold_out' | t }}</span>
   {% endif %}
 {% endif %}

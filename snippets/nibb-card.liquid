@@ -14,7 +14,7 @@
     <div>
       <h3>{% if item != blank %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ sample_title | escape }}{% endif %}</h3>
       {% if item != blank %}
-        {% if item.type != blank %}<p>{{ item.type | escape }}</p>{% endif %}
+        {% if item.vendor != blank and section.settings.show_vendor %}<p>{{ item.vendor | escape }}</p>{% endif %}
         {% render 'price', product: item %}
       {% else %}<p>Sample · Not for sale</p>{% endif %}
     </div>
