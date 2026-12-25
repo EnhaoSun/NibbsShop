@@ -212,3 +212,43 @@ body :is(h1,h2,h3,h4,.h1,.h2,.h3){letter-spacing:0;font-family:var(--n-title);fo
 .nibb-backup button {min-height:44px;background:var(--blue);font-size:14px;padding:8px 18px}
 .nibb-backup ul.nibb-shelf__grid {list-style:none;padding:0}
 @media(max-width:989px){.nibb-backup .nibb-shelf__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}}
+
+/* Compact photo navigation across collection, search and alternate views */
+#MainContent .nibb-collection-tabs a {
+  gap:8px;padding:6px 16px 6px 7px;border-radius:28px;line-height:1.2;
+}
+#MainContent .nibb-collection-tabs a:first-child {padding-inline:18px}
+.nibb-collection-tabs img {border-radius:50%;object-fit:cover;flex:none}
+#MainContent .nibb-collection-tabs a[aria-current] {box-shadow:0 3px 8px #284bcc24}
+.nibb-card .nibb-stock {background:var(--ink);color:white;line-height:1.5}
+.nibb-card a.nibb-plus {color:var(--blue);background:#edf3ff}
+.nibb-card a.nibb-plus:hover {background:var(--blue);color:white}
+.nibb-card .nibb-plus:focus-visible {outline:3px solid var(--blue);outline-offset:3px}
+.nibb-backup form {gap:8px;font-weight:600;color:var(--muted)}
+.nibb-backup form select {min-height:44px;background:#f6f9fc;color:var(--ink)}
+.nibb-backup .nibb-shelf__grid {margin-top:0;row-gap:36px}
+#MainContent .nibb-search-empty {max-width:540px;margin:20px auto;text-align:center;padding:24px;border-radius:22px;background:#f6f9fc;overflow-wrap:anywhere}
+#MainContent .nibb-search-empty .nibb-empty-mascot {width:106px}
+#MainContent .wow-food-info {background:#f6f9fc;border-radius:20px;padding:20px}
+#MainContent .wow-food-info h2 {font:600 24px/1.2 var(--n-title);margin:0 0 12px;color:var(--ink)}
+#MainContent .wow-food-info details {border-color:#dbe5ed}
+#MainContent .wow-food-info summary {min-height:48px;color:var(--ink)}
+.wow-food-info .wow-detail-mark {background:white;color:var(--blue);width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px}
+.wow-food-info .wow-food-value {overflow-x:auto}
+cart-drawer .drawer__heading {font:600 28px/1.2 var(--n-title);color:var(--ink)}
+.nibb-bag-links {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.nibb-bag-links :is(button,a) {display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--blue);font:700 15px/1.25 var(--n-body);border:0;background:none;padding:0;cursor:pointer;text-underline-offset:4px}
+.nibb-bag-links button:hover {text-decoration:underline}
+cart-drawer .nibb-bag-links + .cart__ctas {margin-top:4px}
+@media(max-width:749px) {
+  #MainContent nav.nibb-collection-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  #MainContent nav.nibb-collection-tabs a {justify-content:center;gap:4px;padding:5px;font-size:clamp(12px,3.55vw,15px)}
+  #MainContent nav.nibb-collection-tabs a:first-child {grid-column:1/-1}
+  .nibb-collection-tabs img {width:24px;height:24px}
+  .nibb-backup form select {max-width:55%}
+  .nibb-backup .nibb-shelf__grid {row-gap:24px}
+  #MainContent .wow-food-info {padding:16px}
+}
+@media(max-width:370px) {
+  #MainContent nav.nibb-collection-tabs a:not(:first-child) {flex-direction:column}
+}

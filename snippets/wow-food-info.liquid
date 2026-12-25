@@ -1,6 +1,9 @@
 {%- liquid
   assign keys = 'taste_notes,ingredients,allergens,net_weight,origin,storage,nutrition' | split: ','
   assign labels = 'Taste & texture,Ingredients,Allergens,Net weight,Country of origin,Storage,Nutrition' | split: ','
+  if request.locale.iso_code == 'hu'
+    assign labels = 'Íz és állag,Összetevők,Allergének,Nettó tömeg,Származási ország,Tárolás,Tápérték' | split: ','
+  endif
   assign found = false
   for key in keys
     if product.metafields.custom[key] != blank
@@ -10,7 +13,7 @@
 -%}
 {% if found or request.design_mode %}
   <div class="wow-food-info quick-add-hidden" {{ block.shopify_attributes }}>
-    <h2>{{ block.settings.heading | escape }}</h2>
+    <h2>{% if request.locale.iso_code == 'hu' %}Termékinformációk{% else %}{{ block.settings.heading | escape }}{% endif %}</h2>
     {% for key in keys %}
       {% assign value = product.metafields.custom[key] %}
       {% if value != blank %}

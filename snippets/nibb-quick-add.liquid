@@ -12,7 +12,7 @@
       {% endform %}
     </product-form>
   {% elsif item.available %}
-    <a class="nibb-button nibb-button--outline{% if compact %} nibb-plus{% endif %}" href="{{ item.url }}" aria-label="Choose options for {{ item.title | escape }}">{% if compact %}+{% else %}Choose options{% endif %}</a>
+    <a class="nibb-button nibb-button--outline{% if compact %} nibb-plus{% endif %}" href="{{ item.url }}" aria-label="{{ 'products.product.choose_options' | t | escape }} · {{ item.title | escape }}">{% if compact %}→{% else %}{{ 'products.product.choose_options' | t }}{% endif %}</a>
   {% else %}
     <span class="nibb-unavailable">{{ 'products.product.sold_out' | t }}</span>
   {% endif %}

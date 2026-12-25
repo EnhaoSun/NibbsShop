@@ -35,12 +35,12 @@
       <input type="hidden" name="view" value="{{ category | escape }}">
       <label for="SnackSort">{{ 'products.facets.sort_by_label' | t }}</label>
       {% assign sorting = collection.sort_by | default: collection.default_sort_by %}
-      <select id="SnackSort" name="sort_by">
+      <select id="SnackSort" name="sort_by" onchange="this.form.requestSubmit()">
         {% for option in collection.sort_options %}
           <option value="{{ option.value | escape }}"{% if option.value == sorting %} selected{% endif %}>{{ option.name | escape }}</option>
         {% endfor %}
       </select>
-      <button class="nibb-button" type="submit">{{ 'products.facets.apply' | t }}</button>
+      <noscript><button class="nibb-button" type="submit">{{ 'products.facets.apply' | t }}</button></noscript>
       <span>{{ 'products.facets.product_count_simple' | t: count: total }}</span>
     </form>
     {% if total > 0 %}

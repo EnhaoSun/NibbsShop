@@ -573,7 +573,10 @@
           </small>
         </div>
 
-        <!-- CTAs -->
+        <div class="nibb-bag-links">
+          <button type="button" onclick="this.closest('cart-drawer').close()"><span aria-hidden="true">←</span> {{ 'general.continue_shopping' | t }}</button>
+          <a href="{{ routes.cart_url }}">{% if request.locale.iso_code == 'hu' %}Kosár{% else %}View cart{% endif %}</a>
+        </div>
 
         <div class="cart__ctas" {{ block.shopify_attributes }}>
           <button

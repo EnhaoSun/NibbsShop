@@ -5,6 +5,9 @@
       {% if item.images[1] != blank %}
         {{ item.images[1] | image_url: width: 720 | image_tag: widths: '240,360,540,720', sizes: '(max-width:749px) 45vw, 22vw', class: 'nibb-alt', loading: 'lazy', alt: '' }}
       {% endif %}
+      {% unless item.available %}
+        <span class="nibb-tag nibb-stock">{{ 'products.product.sold_out' | t }}</span>
+      {% endunless %}
     </a>
   {% else %}
     {% assign photo = sample_index | default: 0 | prepend: 'nibb-category-' | append: '.webp' %}
@@ -18,6 +21,6 @@
         {% render 'price', product: item %}
       {% else %}<p>Sample · Not for sale</p>{% endif %}
     </div>
-    {% render 'nibb-quick-add', item: item, compact: true, form_id: form_id %}
+    {% if item.available %}{% render 'nibb-quick-add', item: item, compact: true, form_id: form_id %}{% endif %}
   </div>
 </article>
