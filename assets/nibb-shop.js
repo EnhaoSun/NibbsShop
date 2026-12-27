@@ -131,3 +131,15 @@
     } finally { button.disabled = false; }
   });
 })();
+
+// Same-page links do not unload the header. Release its scroll lock first.
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = event.target.closest('header-drawer .menu-drawer__navigation a[href]');
+  if (!link || link.target === '_blank') return;
+  const drawer = link.closest('header-drawer');
+  const toggle = drawer.querySelector('details.menu-drawer-container[open] > summary');
+  if (!toggle || !drawer.closeMenuDrawer) return;
+  drawer.closeMenuDrawer(event, toggle);
+  toggle.setAttribute('aria-expanded', 'false');
+});

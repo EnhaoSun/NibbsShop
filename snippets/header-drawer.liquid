@@ -29,9 +29,21 @@
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
       <div class="menu-drawer__inner-container">
         <div class="menu-drawer__navigation-container">
-          <nav class="menu-drawer__navigation"><div class="nibb-mobile-nav menu-drawer__menu list-menu" role="group" aria-label="Shop navigation">{% render 'nibb-nav-links' %}{% if shop.customer_accounts_enabled %}<a href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a>{% endif %}</div>
+          <nav class="menu-drawer__navigation" aria-label="{{ 'sections.header.menu' | t | escape }}">
+            <div class="nibb-mobile-nav">
+              <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
+                {% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}
+              </a>
+              {% render 'nibb-nav-links' %}
+            </div>
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- for link in section.settings.menu.links -%}
+                {% if link.links == blank %}
+                  {% if link.type == 'frontpage_link' or link.type == 'catalog_link' or link.url == routes.root_url or link.url == routes.all_products_collection_url %}
+                    {% continue %}
+                  {% endif %}
+                  {% if shop.customer_accounts_enabled and link.url == routes.account_url %}{% continue %}{% endif %}
+                {% endif %}
                 <li>
                   {%- if link.links != blank -%}
                     <details id="Details-menu-drawer-menu-item-{{ forloop.index }}">
@@ -143,6 +155,9 @@
                   {%- endif -%}
                 </li>
               {%- endfor -%}
+              {% if shop.customer_accounts_enabled %}
+                <li><a class="menu-drawer__menu-item link focus-inset" href="{{ routes.account_url }}">{{ 'customer.account.title' | t }}</a></li>
+              {% endif %}
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">

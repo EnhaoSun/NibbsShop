@@ -52,3 +52,23 @@ cart-drawer .cart-drawer__form{flex-grow:0}
 .nibb-backup .nibb-quick-add button.nibb-plus:hover{background:#ae1833}
 .nibb-backup .nibb-quick-add form span{margin-inline:0}
 .nibb-backup .ns-chips button{padding-inline:13px}
+
+/* Mobile navigation shares one gutter across shop links and merchant links. */
+#menu-drawer .menu-drawer__navigation{
+  padding:10px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+}
+#menu-drawer .nibb-mobile-nav,
+#menu-drawer .menu-drawer__navigation > ul,
+#menu-drawer .menu-drawer__navigation > ul > li{padding:0;margin:0}
+#menu-drawer .nibb-mobile-nav > a,
+#menu-drawer .menu-drawer__navigation > ul > li > a,
+#menu-drawer .menu-drawer__navigation > ul > li > details > summary{
+  display:flex;align-items:center;min-height:52px;padding:12px 4px;
+  color:var(--ink);font:700 17px/1.35 var(--n-body);letter-spacing:0;
+  white-space:normal;overflow-wrap:anywhere;text-decoration:none;
+  border-bottom:1px solid #e6edf5;background:transparent;
+}
+#menu-drawer .menu-drawer__navigation > ul > li > details > summary{padding-right:40px}
+#menu-drawer .menu-drawer__navigation a:is(:hover,:focus-visible,[aria-current="page"]){color:var(--blue)}
+#menu-drawer .menu-drawer__navigation a:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+#menu-drawer .menu-drawer__navigation-container{overscroll-behavior:contain}
