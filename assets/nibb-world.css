@@ -1,0 +1,148 @@
+.nw-counter{display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:4%}
+.nw-counter .nb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.nw-counter .nb-pick p{font:650 21px/1.1 NibbHand,cursive}
+.nw-board{position:relative;container-type:inline-size}
+.nw-board img{width:100%;height:auto;display:block}
+.nw-chalk{position:absolute;inset:13% 28% 13% 6%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;color:#fffdf0}
+.nw-chalk h2{color:#ffe49b;font:700 8.6cqw/1 NibbHand,cursive;margin:0 0 2cqw;letter-spacing:0}
+.nw-chalk a{font:600 5.1cqw/1.58 NibbHand,cursive;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;text-decoration:none}
+.nw-chalk a:hover,.nw-chalk a:focus-visible{color:#ffe49b;text-decoration:underline}
+.nw-chalk a:focus-visible{outline:2px solid currentColor}
+.nw-fresh{display:flex;align-items:center;gap:12px}
+.nw-fresh img,.nw-cart img,.nw-scenes img,.nw-logo,.nw-hours img,.nibb-empty-mascot{object-fit:contain}
+#nibb-fresh .nb-grid{padding-bottom:18px;border-bottom:7px solid #f0dfc6;box-shadow:0 6px 5px -5px #8f6e4b45}
+.nw-hours{position:relative;width:158px;text-align:center}
+.nw-hours img{display:block;width:100%;height:auto}
+.nw-hours nibb-hours{position:absolute;inset:35% 5% 7%;display:grid;place-items:center;font:650 24px/1 NibbHand,cursive;color:#fff}
+.nw-status{display:block;font:600 14px/1.4 var(--n-body);margin:8px 0 22px}
+.nw-cart{display:flex;align-items:center;gap:8px}
+.nw-cart .ns-delivery{flex:1}
+.nw-cart:not(:has(.ns-delivery)){display:none}
+#MainContent .product__description p:has(>strong:first-child+br){
+  background:var(--nw-paper) center/100% 100% no-repeat;border-radius:0;
+  padding:clamp(28px,6%,42px) 11% 22px 7%;font:600 23px/1.16 NibbHand,var(--n-body);transform:rotate(-1deg);margin:18px 0 22px
+}
+#MainContent .product__description p:has(>strong:first-child+br) strong{font:700 24px/1.2 NibbHand,var(--n-body)}
+.nw-tale{max-width:1230px;padding-block:36px 68px;color:var(--ink)}
+.nw-tale header,.nw-tale footer{text-align:center}
+.nw-tale h1,.nw-tale h2{color:inherit;margin:10px 0;font:600 clamp(32px,3vw,48px)/1.08 var(--n-title)}
+.nw-tale h1{font-size:clamp(42px,5vw,68px)}
+.nw-tale p{font:500 clamp(17px,1.4vw,21px)/1.55 var(--n-body);margin:14px 0}
+.nw-tale header p{font:650 clamp(25px,3vw,36px)/1.1 NibbHand,var(--n-body);color:var(--blue)}
+.nw-tale section{display:grid;grid-template-columns:1.23fr 1fr;align-items:center;gap:6%;margin:clamp(40px,6vw,86px) 0}
+.nw-tale section img{display:block;width:100%;height:auto;border-radius:24px}
+.nw-tale section:nth-of-type(even){grid-template-columns:1fr 1.23fr}
+.nw-tale section:nth-of-type(even) img{order:2}
+.nw-tale footer{background:#fff6e2;padding:clamp(20px,4vw,56px);border-radius:26px}
+.nw-tale footer p{max-width:52ch;margin:15px auto 24px}
+.nw-tale small{display:block;margin:16px auto 0;color:#51647b}
+.nw-scenes{display:flex;justify-content:center;gap:4%;margin-bottom:20px}
+.nw-scenes img{max-width:29%;height:auto}
+.nw-logo{max-width:76%;height:auto;transform-origin:top center}
+@media(prefers-reduced-motion:no-preference){.nw-logo:hover{transform:rotate(2deg);transition:transform .35s ease}}
+@media(max-width:989px){
+ .nw-counter{display:block}
+ .nw-board{max-width:530px;margin:0 auto 20px}
+ .nw-counter .nb-grid{gap:20px 14px}
+ .nw-counter .nb-pick p{font-size:19px}
+ .nw-fresh img{width:46px;height:58px}
+ .nw-tale section,.nw-tale section:nth-of-type(even){display:flex;flex-direction:column;gap:16px;align-items:stretch}
+ .nw-tale section:nth-of-type(even) img{order:0}
+ .nw-tale section img{border-radius:16px}
+}
+ /* NibbHand uses a Latin subset of Caveat. 
+Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+*/

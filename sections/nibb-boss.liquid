@@ -1,8 +1,16 @@
 <section id="nibb-picks" class="nb-boss nb-space" aria-labelledby="boss-{{ section.id }}">
-  <div class="nibb-wrap">
-    <div class="nb-sign">
-      <img src="{{ 'nibb-mascot.webp' | asset_url }}" width="108" height="108" loading="lazy" alt="">
-      <h2 class="nibb-display" id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}A főnök ajánlja{% else %}The boss recommends{% endif %}</h2>
+  <div class="nibb-wrap nw-counter">
+    <div class="nw-board">
+      <img src="{{ 'nw-board.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="">
+      <div class="nw-chalk">
+        <h2 id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s picks{% endif %}</h2>
+        {% for block in section.blocks %}
+          {% assign item = block.settings.items | first %}
+          {% if item != blank %}
+            <a href="{{ item.url }}" title="{{ item.title | escape }}">{{ item.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
     </div>
     <div class="nb-grid">
       {% for block in section.blocks %}

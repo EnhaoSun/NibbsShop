@@ -1,0 +1,6 @@
+<div class="nw-hours">
+  <img src="{{ 'nw-plate.webp' | asset_url }}" width="160" height="96" loading="lazy" alt="">
+  <nibb-hours>{% if request.locale.iso_code == 'hu' %}Budapest{% else %}Budapest{% endif %}</nibb-hours>
+</div>
+<script src="{{ 'nibb-hours.js' | asset_url }}" defer></script>
+<small class="nw-status">{% if request.locale.iso_code == 'hu' %}Budapesti idő · Online bármikor vásárolhatsz{% else %}Budapest time · Shop online anytime{% endif %}</small>

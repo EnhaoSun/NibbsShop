@@ -2,4 +2,4 @@
 <a href="{{ routes.root_url }}#nibb-aisles">{% if request.locale.iso_code == 'hu' %}Kategóriák{% else %}Categories{% endif %}</a>
 <a href="{{ routes.root_url }}#nibb-picks">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s picks{% endif %}</a>
 <a href="{{ routes.root_url }}#nibb-fresh">{% if request.locale.iso_code == 'hu' %}Újdonságok{% else %}New in{% endif %}</a>
-<a href="{{ routes.root_url }}#nibb-story">{% if request.locale.iso_code == 'hu' %}Nibb története{% else %}Meet Nibb{% endif %}</a>
+<a href="{% if pages['meet-nibb'] != blank %}{{ pages['meet-nibb'].url }}{% else %}{{ routes.root_url }}#nibb-story{% endif %}">{% if request.locale.iso_code == 'hu' %}Nibb története{% else %}Meet Nibb{% endif %}</a>

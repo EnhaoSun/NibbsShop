@@ -1,0 +1,33 @@
+<article class="nw-tale nibb-wrap">
+  <header>
+    <img class="nw-logo" src="{{ 'nw-sign.webp' | asset_url }}" width="300" height="150" alt="Nibb’s Shop">
+    <h1>{% if request.locale.iso_code == 'hu' %}Ismerd meg Nibbet{% else %}Meet Nibb{% endif %}</h1>
+    <p>{% if request.locale.iso_code == 'hu' %}Egy apró boltos. Két világ.{% else %}A tiny shopkeeper. Two worlds.{% endif %}</p>
+  </header>
+  <section>
+    <img src="{{ 'nw-street.webp' | asset_url }}" width="1120" height="747" fetchpriority="high" alt="{% if request.locale.iso_code == 'hu' %}A kisboltom{% else %}My little shop{% endif %}">
+    <div><h2>{% if request.locale.iso_code == 'hu' %}A kisboltom{% else %}My little shop{% endif %}</h2><p>{% if request.locale.iso_code == 'hu' %}Budapesten minden reggel épp akkor csilingel el a sárga villamos, amikor felhúzom a rolót. A második villamosra már itt az első törzsvendégem. Addigra kikészítem a kekszét.{% else %}Every morning in Budapest, the yellow tram rattles past just as I lift the blind. By the second tram, my first regular is at the counter. I usually have her biscuits ready.{% endif %}</p></div>
+  </section>
+  <section>
+    <img src="{{ 'nw-inside.webp' | asset_url }}" width="1120" height="747" loading="lazy" alt="{% if request.locale.iso_code == 'hu' %}A legfelső polc{% else %}The top shelf{% endif %}">
+    <div><h2>{% if request.locale.iso_code == 'hu' %}A legfelső polc{% else %}The top shelf{% endif %}</h2><p>{% if request.locale.iso_code == 'hu' %}Egy reggel valami újat kért. Felmásztam a létrán, és lehoztam a féltve őrzött matchás kekszemet. „Otthonról is rendelhetek ilyet?” – kérdezte. Ekkor támadt egy ötletem.{% else %}One morning she asked for something new. I climbed the ladder and brought down my secret stash of matcha biscuits. “Can I order these from home?” she asked. That gave me an idea.{% endif %}</p></div>
+  </section>
+  <section>
+    <img src="{{ 'nw-desk.webp' | asset_url }}" width="1120" height="747" loading="lazy" alt="{% if request.locale.iso_code == 'hu' %}Egy óriási egér{% else %}A very big mouse{% endif %}">
+    <div><h2>{% if request.locale.iso_code == 'hu' %}Egy óriási egér{% else %}A very big mouse{% endif %}</h2><p>{% if request.locale.iso_code == 'hu' %}Egész este a „matcha” szót gépeltem. Aztán ráültem a törlés gombra. Inkább az egérrel próbáltam a képet a helyére húzni. Két mancs, egy nagy lökés… és a zacskó félrebillent.{% else %}It took me a whole evening to type “matcha”. Then I sat on the backspace key. I tried moving the picture with the mouse instead. Two paws, one big push… and the packet tipped sideways.{% endif %}</p></div>
+  </section>
+  <section>
+    <img src="{{ 'nw-portal.webp' | asset_url }}" width="1120" height="747" loading="lazy" alt="{% if request.locale.iso_code == 'hu' %}Hiszen ezek polcok!{% else %}Wait. Those are shelves!{% endif %}">
+    <div><h2>{% if request.locale.iso_code == 'hu' %}Hiszen ezek polcok!{% else %}Wait. Those are shelves!{% endif %}</h2><p>{% if request.locale.iso_code == 'hu' %}Odanyúltam, hogy megigazítsam a zacskót. A mancsom átsiklott a képernyőn. Megigazítottam a kalapom, és utánabújtam. Odaát egy újabb bolt várt rám, csupa üres polccal.{% else %}I reached out to straighten the packet. My paw went straight through the screen. I pulled my hat down and followed it in. On the other side, I found a whole new shop to stock.{% endif %}</p></div>
+  </section>
+  <footer>
+    <div class="nw-scenes"><img src="{{ 'nw-sweep.webp' | asset_url }}" alt="" width="140" height="145" loading="lazy"><img src="{{ 'nw-shelf.webp' | asset_url }}" alt="" width="140" height="145" loading="lazy"><img src="{{ 'nw-pack.webp' | asset_url }}" alt="" width="140" height="145" loading="lazy"></div>
+    <h2>{% if request.locale.iso_code == 'hu' %}Most már itt is dolgozom.{% else %}Now I work here, too.{% endif %}</h2>
+    <p>{% if request.locale.iso_code == 'hu' %}Feltöltöm a polcokat, cetliket írok és összesöpröm a morzsákat. Ha ferde zacskót látsz, adj egy percet!{% else %}I fill the shelves, write the little notes and sweep up the crumbs. If you see a crooked packet, give me a minute.{% endif %}</p>
+    <a class="nibb-button" href="{{ routes.root_url }}#nibb-picks">{% if request.locale.iso_code == 'hu' %}Mutatom a kedvenceimet{% else %}See my picks{% endif %}</a>
+    <small>{% if request.locale.iso_code == 'hu' %}A budapesti kisbolt Nibb meséjének része. Rendelni csak online lehet.{% else %}The Budapest shop is part of Nibb’s story. Orders are online only.{% endif %}</small>
+  </footer>
+</article>
+{% schema %}
+{"name":"Meet Nibb","settings":[]}
+{% endschema %}

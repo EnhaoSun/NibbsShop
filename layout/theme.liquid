@@ -294,6 +294,14 @@
     {{ 'wowsnack.css' | asset_url | stylesheet_tag }}
     <style>:root{--ns-mascot:url("{{ 'nibb-mascot.webp' | asset_url }}")}</style>
     {{ 'nibb-shop.css' | asset_url | stylesheet_tag }}
+    <style>
+      @font-face{font-family:NibbHand;src:url("{{ 'nw-caveat.woff' | asset_url }}") format('woff');font-weight:400 700;font-display:swap}
+      {% if request.page_type == 'product' %}
+        {% assign paper = product.id | modulo: 3 | prepend: 'nw-paper' | append: '.webp' %}
+        :root{--nw-paper:url("{{ paper | asset_url }}")}
+      {% endif %}
+    </style>
+    {{ 'nibb-world.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'nibb-shop.js' | asset_url }}" defer="defer"></script>
     {% unless request.page_type == 'product' or request.page_type == 'search' or request.page_type == 'collection' %}
       <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
