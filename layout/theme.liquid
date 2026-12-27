@@ -292,7 +292,12 @@
       @font-face{font-family:Nunito;src:url("{{ 'Nunito_700Bold.ttf' | asset_url }}") format("truetype");font-weight:700;font-display:swap}
     </style>
     {{ 'wowsnack.css' | asset_url | stylesheet_tag }}
-    {% if request.page_type == 'index' %}<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>{% endif %}
+    <style>:root{--ns-mascot:url("{{ 'nibb-mascot.webp' | asset_url }}")}</style>
+    {{ 'nibb-shop.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'nibb-shop.js' | asset_url }}" defer="defer"></script>
+    {% unless request.page_type == 'product' or request.page_type == 'search' or request.page_type == 'collection' %}
+      <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+    {% endunless %}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}

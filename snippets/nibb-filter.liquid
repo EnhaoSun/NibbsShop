@@ -1,0 +1,10 @@
+<nibb-taste hidden>
+  <div class="ns-chips" role="group" aria-label="{% if request.locale.iso_code == 'hu' %}Íz és állag{% else %}Taste and texture{% endif %}">
+    {% assign names = 'All|Crunchy|Spicy|Sweet|Sour|Chewy|In stock' | split: '|' %}
+    {% if request.locale.iso_code == 'hu' %}{% assign names = 'Összes|Ropogós|Csípős|Édes|Savanyú|Rágós|Készleten' | split: '|' %}{% endif %}
+    {% for name in names %}
+      <button type="button" data-choice="{{ forloop.index0 }}" aria-pressed="{{ forloop.first }}">{{ name }}</button>
+    {% endfor %}
+  </div>
+  <small role="status" data-unit="{% if request.locale.iso_code == 'hu' %}találat{% else %}shown{% endif %}"></small>
+</nibb-taste>

@@ -44,6 +44,7 @@
       <span>{{ 'products.facets.product_count_simple' | t: count: total }}</span>
     </form>
     {% if total > 0 %}
+      {% if paginate.pages <= 1 %}{% render 'nibb-filter' %}{% endif %}
       <ul class="nibb-shelf__grid list-unstyled" role="list">{{ tiles }}</ul>
     {% else %}
       <p>{{ 'sections.collection_template.empty' | t }}</p>

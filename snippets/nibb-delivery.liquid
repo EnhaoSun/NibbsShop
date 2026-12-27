@@ -1,0 +1,21 @@
+{% comment %}Hungary standard rates in Shopify minor units. Keep in sync with Shipping and delivery.{% endcomment %}
+{% if localization.country.iso_code == 'HU' and cart.currency.iso_code == 'HUF' %}
+  {% assign limit_hu = 1500000 %}
+  {% assign remaining = limit_hu | minus: cart.total_price %}
+  <div class="ns-delivery">
+    {% if progress and cart.item_count > 0 %}
+      <div role="status">
+        {% if remaining > 0 %}
+          {% if request.locale.iso_code == 'hu' %}Még <b>{{ remaining | money }}</b> az ingyenes szállításig.{% else %}Add <b>{{ remaining | money }}</b> for free delivery.{% endif %}
+        {% else %}
+          {% if request.locale.iso_code == 'hu' %}Elérted az ingyenes szállítás értékhatárát.{% else %}You’ve reached the free delivery threshold.{% endif %}
+        {% endif %}
+      </div>
+      <progress aria-label="{% if request.locale.iso_code == 'hu' %}Ingyenes szállítás{% else %}Free delivery{% endif %}" max="{{ limit_hu }}" value="{{ cart.total_price | at_most: limit_hu }}"></progress>
+    {% endif %}
+    <div class="ns-rate">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 17H2V5h13v12H8m7-9h4l3 5v4h-1m-4 0h-2"/><circle cx="5.5" cy="17" r="2.3"/><circle cx="19" cy="17" r="2.3"/></svg>
+      <span>{% if request.locale.iso_code == 'hu' %}Magyarország · {{ 169000 | money }}<br>{{ limit_hu | money }} értéktől ingyenes{% else %}Hungary · {{ 169000 | money }}<br>Free from {{ limit_hu | money }}{% endif %}</span>
+    </div>
+  </div>
+{% endif %}

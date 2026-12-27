@@ -64,7 +64,7 @@
   }
 {%- endstyle -%}
 
-{% paginate search.results by 24 %}
+{% paginate search.results by 48 %}
   <div class="template-search{% unless search.performed and search.results_count > 0 %} template-search--empty{% endunless %} section-{{ section.id }}-padding">
     <div class="template-search__header page-width{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
       <h1 class="h2 center">
@@ -228,6 +228,7 @@
           {%- endif -%}
         {%- endif -%}
         <div class="product-grid-container" id="ProductGridContainer">
+          {% if paginate.pages <= 1 %}<div class="page-width">{% render 'nibb-filter' %}</div>{% endif %}
           {%- if search.results.size == 0 and search.filters != empty -%}
             <div
               class="template-search__results collection collection--empty{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
@@ -520,4 +521,3 @@
   ]
 }
 {% endschema %}
-

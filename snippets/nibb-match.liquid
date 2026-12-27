@@ -1,0 +1,43 @@
+{% liquid
+  assign cart_ids = cart.items | map: 'product_id'
+  assign focus = snack | default: cart.items.first.product
+  assign source = 'drinks'
+  if focus.type == 'Drinks' or focus.handle contains 'nibbs-okf' or focus.handle == 'nibbs-a515'
+    assign source = 'chips-savoury'
+  elsif focus.type contains 'Chocolate' or focus.type contains 'Candy'
+    assign source = 'cookies-biscuits'
+  endif
+  assign picks = collections[source].products
+  if picks == blank
+    case source
+      when 'chips-savoury'
+        assign picks = collections.all.products | where: 'type', 'Chips'
+      when 'cookies-biscuits'
+        assign picks = collections.all.products | where: 'type', 'Cookies'
+      else
+        assign picks = collections.all.products | where: 'type', 'Drinks'
+    endcase
+  endif
+  assign shown = 0
+%}
+{% capture rows %}
+  {% for extra in picks %}
+    {% if extra.id == focus.id or cart_ids contains extra.id or extra.available == false %}{% continue %}{% endif %}
+    {% assign form_key = placement | append: '-' | append: extra.id %}
+    <div class="ns-match">
+      <a href="{{ extra.url }}">
+        {% if extra.featured_image %}{{ extra.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+        <span>{{ extra.title | escape }}<small>{{ extra.price | money_with_currency }}</small></span>
+      </a>
+      {% render 'nibb-quick-add', item: extra, compact: true, form_id: form_key %}
+    </div>
+    {% assign shown = shown | plus: 1 %}
+    {% if shown == 2 %}{% break %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if shown > 0 %}
+  <aside class="ns-matches">
+    <h3>{% if request.locale.iso_code == 'hu' %}Nibb ezt ajánlja mellé{% else %}Nibb would pair it with{% endif %}</h3>
+    {{ rows }}
+  </aside>
+{% endif %}

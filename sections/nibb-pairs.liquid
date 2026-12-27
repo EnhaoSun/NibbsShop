@@ -3,7 +3,7 @@
   <div class="nb-duos">
     {% for block in section.blocks %}
       {% if block.settings.items.count != 2 %}{% continue %}{% endif %}
-      <form method="post" action="{{ routes.cart_add_url }}" {{ block.shopify_attributes }}>
+      <form data-nibb-pair method="post" action="{{ routes.cart_add_url }}" {{ block.shopify_attributes }}>
         <h3>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</h3>
         {% assign ready = true %}
         {% assign total = 0 %}
@@ -24,6 +24,7 @@
         <button class="nibb-button" type="submit"{% unless ready %} disabled{% endunless %}>
           {% if ready %}{% if request.locale.iso_code == 'hu' %}Mindkettőt kérem{% else %}Add both{% endif %} · {{ total | money_with_currency }}{% else %}{% if request.locale.iso_code == 'hu' %}Nem elérhető{% else %}Unavailable{% endif %}{% endif %}
         </button>
+        <span role="alert" hidden data-failure="{% if request.locale.iso_code == 'hu' %}A kosár nem frissült. Ellenőrizd a kosarat.{% else %}Check your bag before trying again.{% endif %}"></span>
       </form>
     {% endfor %}
   </div>

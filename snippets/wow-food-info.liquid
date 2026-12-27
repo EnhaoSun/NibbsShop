@@ -17,7 +17,7 @@
     {% for key in keys %}
       {% assign value = product.metafields.custom[key] %}
       {% if value != blank %}
-        <details{% if key == 'ingredients' or key == 'allergens' %} open{% endif %}>
+        <details{% if key == 'taste_notes' %} data-taste{% endif %}{% if key == 'ingredients' or key == 'allergens' %} open{% endif %}>
           <summary><span>{{ labels[forloop.index0] | escape }}</span><span class="wow-detail-mark" aria-hidden="true"></span></summary>
           <div class="wow-food-value rte">{{ value | metafield_tag }}</div>
         </details>
@@ -25,4 +25,8 @@
     {% endfor %}
     {% if found == false and request.design_mode %}<p class="wow-video-note">Add verified food information to this product’s custom metafields to show it here.</p>{% endif %}
   </div>
+{% endif %}
+
+{% if request.page_type == 'product' %}
+  {% render 'nibb-match', placement: section.id, snack: product %}
 {% endif %}

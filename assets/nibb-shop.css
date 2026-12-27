@@ -1,0 +1,54 @@
+nibb-buy-bar,[hidden].ns-bar,nibb-taste[hidden],.ns-chips [hidden],#product-grid>.grid__item[hidden],.wow-food-info details[hidden]{display:none!important}
+.ns-bar{display:none}
+.ns-tastes,.ns-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ns-tastes span,.ns-chips button{font:700 15px/1.3 var(--n-body);border-radius:24px;padding:7px 14px;background:#edf3ff;color:#203e95}
+.ns-tastes span:nth-child(2){background:#fff1d2;color:#854019}
+.ns-tastes span:nth-child(3){background:#e5f6ef;color:#145c4e}
+nibb-taste{display:flex;align-items:center;justify-content:space-between;margin:6px 0 24px;gap:10px;flex-wrap:wrap}
+.ns-chips button{cursor:pointer;background:white;border:1px solid #c5d0e0;color:var(--ink);min-height:44px}
+.ns-chips button:hover{border-color:var(--blue)}
+.ns-chips button[aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.ns-chips button:focus-visible,.ns-bar button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.ns-notes{display:block;color:#52637c;font:500 14px/1.35 var(--n-body);margin:5px 0;overflow-wrap:anywhere}
+.ns-notes:empty{display:none}
+.ns-delivery{color:var(--ink);background:#eff7ff;padding:14px 16px;border-radius:16px;margin:12px 0;font:500 15px/1.4 var(--n-body)}
+.ns-rate{display:flex;align-items:center;gap:12px}
+.ns-rate svg{flex:none;color:var(--blue)}
+.ns-delivery progress{display:block;width:100%;height:7px;margin:10px 0;border:none;border-radius:10px;background:#d2e1f3;accent-color:var(--blue);overflow:hidden}
+.ns-delivery progress::-webkit-progress-bar{background:#d2e1f3}
+.ns-delivery progress::-webkit-progress-value{background:var(--blue);border-radius:10px}
+.ns-delivery progress+.ns-rate{font-size:13px}
+.ns-matches{margin:18px 0 12px;color:var(--ink)}
+.ns-matches h3{margin:0 0 10px;font:600 22px/1.25 var(--n-title);color:var(--ink)}
+.ns-match{display:flex;align-items:center;gap:10px;padding-block:10px;border-top:1px solid #dde5ef}
+.ns-match a:not(.nibb-button){display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-decoration:none;color:inherit;font:700 15px/1.32 var(--n-body);overflow-wrap:anywhere}
+.ns-match a:hover{text-decoration:underline}
+.ns-match img{width:58px;height:58px;object-fit:contain;flex:none;border-radius:12px;background:white}
+.ns-match small{display:block;margin-top:3px;color:#2846ac;font-size:14px}
+.nibb-plus>span:first-child{display:inline-flex}
+cart-drawer .ns-matches{padding-bottom:12px}
+cart-drawer cart-drawer-items{overflow-y:auto}
+cart-drawer .drawer__cart-items-wrapper{height:auto}
+cart-drawer .cart-drawer__form{flex-grow:0}
+#MainContent .product__description p:has(>strong:first-child+br){padding:16px 18px 16px 76px;background:#fff5da var(--ns-mascot) no-repeat 12px center/54px auto;border-radius:18px;line-height:1.45}
+#MainContent .product__description p:has(>strong:first-child+br) strong{font:600 20px/1.25 var(--n-title)}
+@media(max-width:749px){
+ .ns-bar{display:flex;position:fixed;inset:auto 0 0;z-index:5;gap:12px;align-items:center;justify-content:space-between;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #132a4f15}
+ body:has(.ns-bar:not([hidden])){padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ body.overflow-hidden .ns-bar,body:has(dialog[open],cart-drawer.active,.menu-opening) .ns-bar{display:none}
+ .ns-bar>div{min-width:0;font:600 14px/1.45 var(--n-body)}
+ .ns-bar strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .ns-bar button{min-height:46px;font-size:15px;flex:none;max-width:57%;padding:10px 17px}
+ .ns-bar button:disabled{background:var(--muted)}
+ .ns-chips button{font-size:14px;padding-inline:12px}
+ .ns-notes{font-size:13px}
+ .ns-tastes span{font-size:14px;padding:6px 10px}
+ .product__media-list.slider{scroll-snap-type:x mandatory}
+ .product__media-list.slider .product__media-item{scroll-snap-align:center}
+}
+
+.nibb-backup .nibb-quick-add form{border:0;padding:0;display:block}
+.nibb-backup .nibb-quick-add button.nibb-plus{padding:0;background:var(--red)}
+.nibb-backup .nibb-quick-add button.nibb-plus:hover{background:#ae1833}
+.nibb-backup .nibb-quick-add form span{margin-inline:0}
+.nibb-backup .ns-chips button{padding-inline:13px}

@@ -127,6 +127,7 @@
             data-cascade
           {% endif %}
         >
+          {% if paginate.pages <= 1 %}<div class="page-width">{% render 'nibb-filter' %}</div>{% endif %}
           {%- if collection.products.size == 0 -%}
             <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
               <div class="loading-overlay gradient"></div>
@@ -214,7 +215,7 @@
       "type": "range",
       "id": "products_per_page",
       "min": 8,
-      "max": 36,
+      "max": 48,
       "step": 4,
       "default": 16,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"

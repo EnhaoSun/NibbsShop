@@ -1,4 +1,4 @@
-<article class="nibb-card">
+<article class="nibb-card" data-notes="{{ item.metafields.custom.taste_notes.value | escape }}" data-stock="{{ item.available }}">
   {% if item != blank %}
     <a class="nibb-card__photo" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
       {% render 'nibb-product-image', item: item %}
@@ -18,6 +18,9 @@
       <h3>{% if item != blank %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ sample_title | escape }}{% endif %}</h3>
       {% if item != blank %}
         {% if item.vendor != blank and section.settings.show_vendor %}<p>{{ item.vendor | escape }}</p>{% endif %}
+        {% if request.page_type == 'collection' or request.page_type == 'search' %}
+          <span class="ns-notes">{{ item.metafields.custom.taste_notes.value | escape }}</span>
+        {% endif %}
         {% render 'price', product: item %}
       {% else %}<p>Sample · Not for sale</p>{% endif %}
     </div>
