@@ -1,7 +1,11 @@
 <article class="nibb-card" data-notes="{{ item.metafields.custom.taste_notes.value | escape }}" data-stock="{{ item.available }}">
   {% if item != blank %}
     <a class="nibb-card__photo" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
-      {% render 'nibb-product-image', item: item %}
+      {% if shelf_pack != blank %}
+        <img class="nibb-real-pack nw-cutout" src="{{ shelf_pack | asset_url }}" width="310" height="310" loading="lazy" alt="{{ item.featured_image.alt | default: item.title | escape }}">
+      {% else %}
+        {% render 'nibb-product-image', item: item %}
+      {% endif %}
       {% if item.featured_image != blank and item.images[1] != blank %}
         {{ item.images[1] | image_url: width: 720 | image_tag: widths: '240,360,540,720', sizes: '(max-width:749px) 45vw, 22vw', class: 'nibb-alt', loading: 'lazy', alt: '' }}
       {% endif %}
@@ -15,14 +19,25 @@
   {% endif %}
   <div class="nibb-card__info">
     <div>
-      <h3>{% if item != blank %}<a href="{{ item.url }}">{{ item.title | escape }}</a>{% else %}{{ sample_title | escape }}{% endif %}</h3>
+      {% assign size_label = item.metafields.custom.net_weight.value %}
+      <h3>
+        {% if item != blank %}
+          <a href="{{ item.url }}" title="{{ item.title | escape }}">
+            {{ shelf_title | default: item.title | escape }}
+            {% if shelf_pack != blank and size_label != blank %}
+              {% unless shelf_title contains size_label %} {{ size_label | escape }}{% endunless %}
+            {% endif %}
+          </a>
+        {% else %}
+          {{ sample_title | escape }}
+        {% endif %}
+      </h3>
       {% if item != blank %}
         {% if item.vendor != blank and section.settings.show_vendor %}<p>{{ item.vendor | escape }}</p>{% endif %}
         {% if request.page_type == 'collection' or request.page_type == 'search' %}
           <span class="ns-notes">{{ item.metafields.custom.taste_notes.value | escape }}</span>
         {% endif %}
-        {% assign size_label = item.metafields.custom.net_weight.value %}
-        {% if size_label != blank %}
+        {% if shelf_pack == blank and size_label != blank %}
           {% unless item.title contains size_label %}<small>{{ size_label | escape }}</small>{% endunless %}
         {% endif %}
         {% render 'price', product: item %}

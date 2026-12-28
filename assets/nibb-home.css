@@ -96,3 +96,93 @@ nibb-discover [hidden]{display:none!important}
  .nibb-story__layout {display:block}
  .nibb-story__portrait img {width:175px;margin:-32px auto -60px}
 }
+
+/* Nibb’s miniature shop. Keep all prices, links and forms live. */
+.nw-shop {
+  background: #afe4df var(--shop-scene) center / 100% 100% no-repeat;
+  color: var(--ink);
+  --ledge: clamp(18px, 2vw, 32px);
+}
+.nw-counter {
+  display: grid;
+  grid-template-columns: 54fr 46fr;
+  max-width: 1560px;
+  margin: auto;
+  align-items: end;
+  padding: clamp(22px, 2vw, 34px) 5% 2% 2.8%;
+  gap: 3%;
+}
+.nw-counter .nw-board {filter: drop-shadow(6px 12px 9px #46231140)}
+.nw-shop .nw-chalk {counter-reset: pick; transform:rotate(-1deg)}
+.nw-shop .nw-chalk h2 {
+  width: fit-content;
+  border-bottom: 2px solid currentColor;
+  padding-bottom: 1.6cqw;
+  margin-bottom: 2.8cqw;
+  font-size: 9.6cqw;
+}
+.nw-shop .nw-chalk a::before {counter-increment:pick; content:counter(pick) ". "; color:#ffe9a8}
+.nw-counter .nb-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(22px, 2vw, 34px) 6%;
+}
+.nw-shop .nibb-card__photo {
+  height: min(15.6vw, 244px);
+  aspect-ratio: auto;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+.nw-shop .nibb-card__photo::before {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: auto -12% calc(var(--ledge) * -.6) -12%;
+  height: var(--ledge);
+  background: linear-gradient(#fff8,transparent 40%,#ba78394a 43%,#fff5 49%,transparent 55%,#af632c42 92%,#74381688),var(--shop-wood) center / cover;
+  border-radius: 5px;
+  box-shadow: 0 7px 10px #54290438;
+  z-index: -1;
+}
+.nw-shop .nb-pick:nth-child(odd):not(:last-child) .nibb-card__photo::before {right:-125%}
+.nw-shop .nb-pick:nth-child(even) .nibb-card__photo::before {display:none}
+.nw-shop .nibb-card__photo img {border-radius:12px; object-position:bottom; width:auto; max-width:100%; margin:auto}
+.nw-shop .nibb-card__photo .nw-cutout {border-radius:0; filter:drop-shadow(5px 6px 5px #40230e40)}
+.nw-shop .nibb-card__photo .nibb-alt {z-index:1}
+.nw-shop .nibb-card__photo .nibb-real-pack:not(.nw-cutout) {background:white}
+.nw-shop .nibb-stock {z-index:2}
+.nw-shop .nibb-card__info {
+  position:relative;
+  margin-top:8px;
+  border-radius:11px;
+  background:#fffefa;
+  padding:10px 12px;
+  box-shadow:0 3px 7px #532e1c29,inset 0 -2px #e8dfd3;
+}
+.nw-shop .nibb-card__info h3 {font:550 clamp(16px,1.3vw,20px)/1.15 var(--n-title);min-height:0}
+.nw-shop .nibb-card .nibb-card__info .price {min-height:0; padding-top:5px; font-size:clamp(16px,1.3vw,20px)}
+@media(max-width:989px) {
+  .nw-shop {background-image:var(--shop-mobile)}
+  .nw-counter {display:block;max-width:640px;padding:12px 5% 28px}
+  .nw-shop .nw-board {width:min(100%,490px);margin:0 auto 8px}
+  .nw-shop .nw-board::before {
+    content: "";
+    position:absolute;
+    inset:auto -2% 5% -2%;
+    height:var(--ledge);
+    z-index:-1;
+    border-radius:4px;
+    background:linear-gradient(#fff6,transparent 45%,#97501c61),var(--shop-wood) center / cover;
+  }
+  .nw-shop .nibb-card__photo {height:min(38vw,204px)}
+  .nw-shop .nibb-card__photo::before {left:-6%;right:-6%}
+  .nw-shop .nb-pick:nth-child(odd):not(:last-child) .nibb-card__photo::before {right:-116.5%}
+  .nw-shop .nb-grid {column-gap:5%}
+  .nw-shop .nibb-card__info {padding:9px}
+}
+@media(max-width:749px) {
+  .nw-shop .nibb-card .nibb-card__info h3 {min-height:2.3em}
+  .nw-shop .nibb-card .nibb-card__info .price {min-height:44px;font-size:15px}
+  .nw-shop .nibb-card__info :is(.nibb-quick-add,a.nibb-plus,button.nibb-plus:disabled) {right:7px;bottom:7px}
+}

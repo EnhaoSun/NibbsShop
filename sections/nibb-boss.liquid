@@ -8,29 +8,55 @@
       {% if item == blank or held contains item.handle %}{% continue %}{% endif %}
       {% if state == 1 and item.available == false %}{% continue %}{% endif %}
       {% if state == 2 and item.available %}{% continue %}{% endif %}
+      {% liquid
+        assign pack = ''
+        assign chalk_title = item.title
+        assign photo = item.featured_image.src | split: '?' | first | split: '/' | last
+        case photo
+          when 'TKS05-01-main.webp'
+            assign pack = 'nibb-aisle-0.webp'
+          when 'L00452-01-main.webp'
+            assign pack = 'nibb-aisle-1.webp'
+            assign chalk_title = 'Pocky Matcha'
+          when 'BH07-01-main.webp'
+            assign pack = 'nibb-aisle-4.webp'
+            assign chalk_title = 'Tiramisu Mochi'
+            if request.locale.iso_code == 'hu'
+              assign chalk_title = 'Tiramisu mocsi'
+            endif
+          when 'okf21-01-main.webp'
+            assign pack = 'nibb-aisle-5.webp'
+            assign chalk_title = 'OKF Blue Lemonade'
+            if request.locale.iso_code == 'hu'
+              assign chalk_title = 'OKF kék limonádé'
+            endif
+        endcase
+      %}
       {% capture board_link %}
-        <a{% if item.title.size > 26 %} class="nw-chalk-long"{% endif %} href="{{ item.url }}" title="{{ item.title | escape }}">{{ item.title | escape }}</a>
+        <a{% if chalk_title.size > 26 %} class="nw-chalk-long"{% endif %} href="{{ item.url }}" title="{{ item.title | escape }}">{{ chalk_title | escape }}</a>
       {% endcapture %}
       {% assign board_links = board_links | append: board_link %}
       {% assign uid = section.id | append: block.id %}
       <div class="nb-pick" {{ block.shopify_attributes }}>
-        {% render 'nibb-card', item: item, form_id: uid %}
-        <p>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</p>
+        {% render 'nibb-card', item: item, form_id: uid, shelf_pack: pack, shelf_title: chalk_title %}
+        <p class="visually-hidden">{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</p>
       </div>
     {% endfor %}
   {% endfor %}
 {% endcapture %}
 {% assign picks = picks | strip %}
 {% if picks != blank %}
-<section id="nibb-picks" class="nibb-wrap nb-space nw-counter" aria-labelledby="boss-{{ section.id }}">
-  <div class="nw-board">
-    <img src="{{ 'nw-board.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="">
-    <div class="nw-chalk">
-      <h2 id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s Picks{% endif %}</h2>
-      {{ board_links }}
+<section id="nibb-picks" class="nw-shop" style="--shop-scene: url({{ 'nibb-mini-shop.webp' | asset_url }}); --shop-mobile: url({{ 'nibb-mini-shop-phone.webp' | asset_url }}); --shop-wood: url({{ 'nibb-maple.webp' | asset_url }})" aria-labelledby="boss-{{ section.id }}">
+  <div class="nw-counter">
+    <div class="nw-board">
+      <img src="{{ 'nw-board.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="">
+      <div class="nw-chalk">
+        <h2 id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s Picks{% endif %}</h2>
+        {{ board_links }}
+      </div>
     </div>
+    <div class="nb-grid">{{ picks }}</div>
   </div>
-  <div class="nb-grid">{{ picks }}</div>
 </section>
 {% endif %}
 {% schema %}

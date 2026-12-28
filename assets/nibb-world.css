@@ -1,6 +1,3 @@
-.nw-counter{display:grid;grid-template-columns:45fr 55fr;align-items:center;gap:4%}
-.nw-counter .nb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.nw-counter .nb-pick p{font:650 21px/1.1 NibbHand,cursive}
 .nw-board{position:relative;container-type:inline-size}
 .nw-board img{width:100%;height:auto;display:block}
 .nw-chalk{position:absolute;inset:13% 28% 13% 6%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;color:#fffdf0}
@@ -42,10 +39,6 @@
 .nw-logo{max-width:76%;height:auto;transform-origin:top center}
 @media(prefers-reduced-motion:no-preference){.nw-logo:hover{transform:rotate(2deg);transition:transform .35s ease}}
 @media(max-width:989px){
- .nw-counter{display:block}
- .nw-board{max-width:530px;margin:0 auto 20px}
- .nw-counter .nb-grid{gap:20px 14px}
- .nw-counter .nb-pick p{font-size:19px}
  .nw-fresh img{width:46px;height:58px}
  .nw-tale section,.nw-tale section:nth-of-type(even){display:flex;flex-direction:column;gap:16px;align-items:stretch}
  .nw-tale section:nth-of-type(even) img{order:0}
