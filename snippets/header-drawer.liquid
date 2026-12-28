@@ -31,10 +31,24 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation" aria-label="{{ 'sections.header.menu' | t | escape }}">
             <div class="nibb-mobile-nav">
+              {%- if show_language_selector -%}
+                {%- form 'localization', id: 'NibbMobileLanguage', class: 'nibb-language-switch nibb-language-mobile' -%}
+                  <span class="visually-hidden">{{ 'localization.language_label' | t }}</span>
+                  {%- for language in localization.available_languages -%}
+                    <button type="submit" name="locale_code" value="{{ language.iso_code | escape }}"
+                      lang="{{ language.iso_code | escape }}" aria-label="{{ language.endonym_name | escape }}"
+                      aria-pressed="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}"
+                      {% if language.iso_code == localization.language.iso_code %}disabled{% endif %}>
+                      {{ language.iso_code | upcase | escape }}
+                    </button>
+                  {%- endfor -%}
+                {%- endform -%}
+              {%- endif -%}
               <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
                 {% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}
               </a>
               {% render 'nibb-nav-links' %}
+              <div class="nibb-mobile-aisles">{% render 'nibb-aisle-links', mobile: true %}</div>
             </div>
             <ul class="menu-drawer__menu has-submenu list-menu" role="list">
               {%- for link in section.settings.menu.links -%}
@@ -161,7 +175,7 @@
             </ul>
           </nav>
           <div class="menu-drawer__utility-links">
-            {%- if show_country_selector or show_language_selector -%}
+            {%- if show_country_selector -%}
               <div class="menu-drawer__localization header-localization">
                 {%- if show_country_selector -%}
                   <localization-form>
@@ -176,18 +190,6 @@
                   </localization-form>
                 {% endif %}
 
-                {%- if show_language_selector -%}
-                  <localization-form>
-                    {%- form 'localization', id: 'HeaderLanguageMobileForm', class: 'localization-form' -%}
-                      <div>
-                        <h2 class="visually-hidden" id="HeaderLanguageMobileLabel">
-                          {{ 'localization.language_label' | t }}
-                        </h2>
-                        {%- render 'language-localization', localPosition: 'HeaderLanguageMobile' -%}
-                      </div>
-                    {%- endform -%}
-                  </localization-form>
-                {%- endif -%}
               </div>
             {%- endif -%}
             {% if show_social_links %}

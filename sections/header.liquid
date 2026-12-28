@@ -213,7 +213,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <nav class="header__inline-menu nibb-menu" aria-label="Main navigation">
+    <nav class="header__inline-menu nibb-menu" aria-label="{% if request.locale.iso_code == 'hu' %}Főmenü{% else %}Main navigation{% endif %}">
       {% render 'nibb-nav-links' %}
     </nav>
 
@@ -296,14 +296,6 @@
         {% render 'nibb-bag' %}
       </a>
     </div>
-    {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
-  {%- form 'localization', id: 'NibbMobileLanguage', class: 'nibb-language-switch nibb-language-mobile' -%}
-    <span class="visually-hidden">{{ 'localization.language_label' | t }}</span>
-    {%- for language in localization.available_languages -%}
-      <button type="submit" name="locale_code" value="{{ language.iso_code | escape }}" lang="{{ language.iso_code | escape }}" aria-label="{{ language.endonym_name | escape }}" aria-pressed="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}"{% if language.iso_code == localization.language.iso_code %} disabled{% endif %}>{{ language.iso_code | upcase | escape }}</button>
-    {%- endfor -%}
-  {%- endform -%}
-{%- endif -%}
   </header>
 </{{ header_tag }}>
 

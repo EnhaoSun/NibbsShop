@@ -1,9 +1,22 @@
+{% capture exclusions %}{% render 'nibb-holds' %}{% endcapture %}
+{% assign held = exclusions | strip | split: '|' %}
+{% assign has_choices = false %}
+{% for block in section.blocks %}
+  {% for item in block.settings.items %}
+    {% unless held contains item.handle %}{% assign has_choices = true %}{% endunless %}
+  {% endfor %}
+{% endfor %}
+{% if has_choices %}
 <script src="{{ 'nibb-discover.js' | asset_url }}" defer></script>
-<nibb-discover class="nibb-wrap nb-space" data-again="{% if request.locale.iso_code == 'hu' %}Másikat kérek{% else %}Pick again{% endif %}">
+<nibb-discover id="nibb-crave" class="nibb-wrap nb-space" data-again="{% if request.locale.iso_code == 'hu' %}Másikat kérek{% else %}Pick again{% endif %}">
   <h2 class="nibb-display">{% if request.locale.iso_code == 'hu' %}Mire vágysz?{% else %}What are you craving?{% endif %}</h2>
   <div class="nb-choices" hidden>
     {% for block in section.blocks %}
-      {% if block.settings.items != blank %}
+      {% assign visible = false %}
+      {% for item in block.settings.items %}
+        {% unless held contains item.handle %}{% assign visible = true %}{% endunless %}
+      {% endfor %}
+      {% if visible %}
         <button type="button" data-flavour="{{ block.id }}" aria-pressed="false" {{ block.shopify_attributes }}>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</button>
       {% endif %}
     {% endfor %}
@@ -15,10 +28,15 @@
   <div aria-live="polite" aria-atomic="true">
     {% assign initial = true %}
     {% for block in section.blocks %}
-      {% if block.settings.items == blank %}{% continue %}{% endif %}
+      {% assign visible = false %}
+      {% for item in block.settings.items %}
+        {% unless held contains item.handle %}{% assign visible = true %}{% endunless %}
+      {% endfor %}
+      {% unless visible %}{% continue %}{% endunless %}
       <div class="nb-grid" data-panel="{{ block.id }}"{% unless initial %} hidden{% endunless %}>
         {% assign initial = false %}
         {% for item in block.settings.items %}
+          {% if held contains item.handle %}{% continue %}{% endif %}
           {% assign uid = section.id | append: block.id | append: item.id %}
           <div data-item="{{ item.id }}"{% if item.available %} data-ready{% endif %}>
             {% render 'nibb-card', item: item, form_id: uid %}
@@ -28,6 +46,7 @@
     {% endfor %}
   </div>
 </nibb-discover>
+{% endif %}
 {% schema %}
 {
   "name": "Nibb · Cravings",

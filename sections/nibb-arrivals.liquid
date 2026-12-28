@@ -1,16 +1,26 @@
 {% assign source = section.settings.source | default: collections.all %}
-{% assign newest = source.products | sort: 'created_at' | reverse %}
-{% if newest.size > 0 %}
+{% assign newest = source.products | sort: 'published_at' | reverse %}
+{% capture exclusions %}{% render 'nibb-holds' %}{% endcapture %}
+{% assign held = exclusions | strip | split: '|' %}
+{% assign skip = 'nibbs-tks05|nibbs-l00452|nibbs-bh07|nibbs-okf21' | split: '|' %}
+{% assign shown = 0 %}
+{% capture tiles %}
+  {% for item in newest %}
+    {% if held contains item.handle or skip contains item.handle or item.available == false %}{% continue %}{% endif %}
+    {% assign uid = section.id | append: item.id %}
+    {% render 'nibb-card', item: item, form_id: uid %}
+    {% assign shown = shown | plus: 1 %}
+    {% if shown == 4 %}{% break %}{% endif %}
+  {% endfor %}
+{% endcapture %}
+{% if shown > 0 %}
 <section id="nibb-fresh" class="nibb-wrap nb-space" aria-labelledby="new-{{ section.id }}">
   <div class="nibb-section-head">
-    <h2 class="nibb-display nw-fresh" id="new-{{ section.id }}"><img src="{{ 'nw-stock.webp' | asset_url }}" width="68" height="80" alt="" loading="lazy">{% if request.locale.iso_code == 'hu' %}Újdonságok{% else %}New on the shelf{% endif %}</h2>
+    <h2 class="nibb-display nw-fresh" id="new-{{ section.id }}"> {% if section.settings.source != blank and section.settings.confirmed %}{% if request.locale.iso_code == 'hu' %}Újdonságok{% else %}Just In{% endif %}{% elsif request.locale.iso_code == 'hu' %}Összes nasi{% else %}All snacks{% endif %}</h2>
     <a class="nibb-text-link" href="{{ source.url }}?sort_by=created-descending">{% if request.locale.iso_code == 'hu' %}Összes{% else %}View all{% endif %}</a>
   </div>
   <div class="nb-grid">
-    {% for item in newest limit: 4 %}
-      {% assign uid = section.id | append: item.id %}
-      {% render 'nibb-card', item: item, form_id: uid %}
-    {% endfor %}
+    {{ tiles }}
   </div>
 </section>
 {% endif %}
@@ -18,6 +28,7 @@
 {
   "name": "Nibb · New arrivals",
   "settings": [
+    {"type":"checkbox","id":"confirmed","label":"Collection contains verified new arrivals","default":false},
     {
       "type": "collection",
       "id": "source",

@@ -143,3 +143,11 @@ document.addEventListener('click', event => {
   drawer.closeMenuDrawer(event, toggle);
   toggle.setAttribute('aria-expanded', 'false');
 });
+
+// An opaque secondary image is safe only once the browser has pixels to show.
+function markSnackImage(image) {
+  if (image.matches?.('img.nibb-alt')) image.classList.toggle('is-loaded', image.naturalWidth > 0);
+}
+document.addEventListener('load', event => markSnackImage(event.target), true);
+document.addEventListener('error', event => markSnackImage(event.target), true);
+document.querySelectorAll('img.nibb-alt').forEach(markSnackImage);

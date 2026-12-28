@@ -57,8 +57,8 @@
         "fire": {
           "type": "choice",
           "settings": {
-            "label": "My pick for a chilli kick.",
-            "hu": "Ha valami csípősre vágysz.",
+            "label": "I go straight for the blue bag.",
+            "hu": "Én rögtön a kék zacskót választom.",
             "items": [
               "nibbs-tks05"
             ]
@@ -67,8 +67,8 @@
         "tea": {
           "type": "choice",
           "settings": {
-            "label": "Made for my tea break.",
-            "hu": "A teám mellé ezt választom.",
+            "label": "I keep these by the kettle.",
+            "hu": "Mindig tartok belőle a vízforraló mellett.",
             "items": [
               "nibbs-l00452"
             ]
@@ -77,8 +77,8 @@
         "soft": {
           "type": "choice",
           "settings": {
-            "label": "Dessert in two bites.",
-            "hu": "Két falatnyi desszert.",
+            "label": "My after-dinner pick.",
+            "hu": "Vacsora után ezt választom.",
             "items": [
               "nibbs-bh07"
             ]
@@ -87,8 +87,8 @@
         "soda": {
           "type": "choice",
           "settings": {
-            "label": "Best poured over ice.",
-            "hu": "Jégre töltve a legjobb.",
+            "label": "I like mine ice cold.",
+            "hu": "Én jéghidegen szeretem.",
             "items": [
               "nibbs-okf21"
             ]
@@ -106,17 +106,6 @@
       "type": "nibb-pairs",
       "settings": {},
       "blocks": {
-        "movie": {
-          "type": "choice",
-          "settings": {
-            "label": "Movie night",
-            "hu": "Moziest",
-            "items": [
-              "nibbs-tks04",
-              "nibbs-okf28"
-            ]
-          }
-        },
         "tea": {
           "type": "choice",
           "settings": {
@@ -124,7 +113,7 @@
             "hu": "Teaszünet",
             "items": [
               "nibbs-bis04",
-              "nibbs-a515"
+              "nibbs-l00452"
             ]
           }
         },
@@ -141,9 +130,8 @@
         }
       },
       "block_order": [
-        "movie",
-        "tea",
-        "taste"
+        "taste",
+        "tea"
       ]
     },
     "nibb_story": {
@@ -162,8 +150,8 @@
             "label": "Crunchy",
             "hu": "Ropogós",
             "items": [
-              "nibbs-ww01",
-              "nibbs-u71098",
+              "nibbs-ww03",
+              "nibbs-a4093",
               "nibbs-l00560",
               "nibbs-bis04"
             ]
@@ -189,9 +177,9 @@
             "hu": "Édes",
             "items": [
               "nibbs-a65",
-              "nibbs-a15",
-              "nibbs-bh04",
-              "nibbs-kk04"
+              "nibbs-kk04",
+              "nibbs-a2302",
+              "nibbs-l08614"
             ]
           }
         },
@@ -202,9 +190,7 @@
             "hu": "Savanyú",
             "items": [
               "nibbs-a1282",
-              "nibbs-l42",
-              "nibbs-okf21",
-              "nibbs-tks05"
+              "nibbs-l42"
             ]
           }
         },
@@ -215,9 +201,8 @@
             "hu": "Rágós",
             "items": [
               "nibbs-19-300-693",
-              "nibbs-bh05",
-              "nibbs-a1870",
-              "nibbs-xqt04"
+              "nibbs-a4025",
+              "nibbs-90922"
             ]
           }
         }
