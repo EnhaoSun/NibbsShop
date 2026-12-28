@@ -275,3 +275,52 @@ cart-drawer .nibb-bag-links + .cart__ctas {margin-top:4px}
  #MainContent .product--mobile-show .product__media-list.slider .product__media-item {flex:0 0 calc(100% - 3rem);max-width:calc(100% - 3rem)}
  .nibb-card .nibb-card__info h3 {min-height:2.5em}
 }
+
+/* Store language lives beside search, independent of the navigation drawer. */
+.nb-language {margin:0;flex:none;color:var(--ink);font:700 14px/1.2 var(--n-body)}
+.nb-language__tabs,.nb-language__menu summary {
+  display:flex;align-items:center;gap:3px;padding:3px 3px 3px 11px;
+  background:#edf6ff;border:1px solid #c9dff5;border-radius:28px;
+}
+.nb-language button {
+  display:flex;align-items:center;justify-content:center;border:none;border-radius:24px;
+  min-width:40px;min-height:36px;font:inherit;color:inherit;background:transparent;cursor:pointer;
+}
+.nb-language button:hover {background:#dcecff}
+.nb-language button:disabled {background:var(--blue);color:white;opacity:1;cursor:default}
+.nb-language :is(summary,button):focus-visible {outline:3px solid var(--blue);outline-offset:2px}
+.nb-language__menu,.nb-language__tabs .nb-endonym,.nb-language__menu .nb-code {display:none}
+@media(max-width:989px) {
+  .nb-language__tabs {display:none}
+  .nb-language__menu {display:block;position:relative}
+  .nb-language__menu summary {min-height:44px;padding:0 7px;gap:4px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+  .nb-language__menu summary::-webkit-details-marker {display:none}
+  .nb-language__menu[open] summary svg:last-child {transform:rotate(180deg)}
+  .nb-language__menu>div {
+    position:absolute;z-index:5;right:0;top:calc(100% + 6px);padding:6px;min-width:146px;
+    background:white;border:1px solid #dce5ed;box-shadow:0 6px 24px #172b4d26;border-radius:16px;
+  }
+  .nb-language__menu button {width:100%;min-height:44px;justify-content:space-between;padding:0 14px;border-radius:11px}
+  .nb-language__menu button:disabled::after {content:"✓"}
+  .header-wrapper .header.header--has-menu:has(.nb-language) {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:'left-icons heading icons';
+  }
+  .header-wrapper .header.header--has-menu:has(.nb-language)>.header__search {display:none}
+  .header-wrapper .header.header--has-menu .header__icons:has(.nb-language)>.header__search {display:inline-flex}
+  .header:has(.nb-language) :is(.header__heading,.header__heading-link) {min-width:0;max-width:100%}
+  .header:has(.nb-language) .nibb-brand {max-width:calc(100% - 8px)}
+}
+@media(min-width:990px) and (max-width:1199px) {
+  .header-wrapper .header:has(.nb-language) {padding-inline:3vw;column-gap:12px}
+  .header:has(.nb-language) .nibb-menu {gap:12px}
+  .header:has(.nb-language) .nibb-menu a {font-size:14px}
+  .header__icons:has(.nb-language) details:not([open]) .header__icon--search {width:44px;justify-content:center;padding:0}
+  .header__icons:has(.nb-language) details:not([open]) .nibb-search-label {display:none}
+}
+
+@media(max-width:359px) {
+  .header-wrapper .header:has(.nb-language) {padding-inline:10px}
+  .nb-language__menu summary {padding-inline:5px;font-size:13px}
+  .nb-language__menu summary svg:last-child {display:none}
+}

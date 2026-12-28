@@ -151,3 +151,19 @@ function markSnackImage(image) {
 document.addEventListener('load', event => markSnackImage(event.target), true);
 document.addEventListener('error', event => markSnackImage(event.target), true);
 document.querySelectorAll('img.nibb-alt').forEach(markSnackImage);
+
+function closeLanguageMenu(event) {
+  const menu = document.querySelector('.nb-language__menu[open]');
+  if (!menu || menu.contains(event.target)) return;
+  menu.open = false;
+}
+document.addEventListener('click', closeLanguageMenu);
+document.addEventListener('focusin', closeLanguageMenu);
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const menu = event.target.closest('.nb-language__menu[open]');
+  if (menu) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
+});

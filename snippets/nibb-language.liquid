@@ -1,0 +1,36 @@
+{%- capture globe -%}
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+    <circle cx="12" cy="12" r="9.5"/>
+    <ellipse cx="12" cy="12" rx="4.3" ry="9.5"/>
+    <path d="M2.5 12h19"/>
+  </svg>
+{%- endcapture -%}
+{%- capture choices -%}
+  {%- for language in localization.available_languages -%}
+    {%- assign current = false -%}
+    {%- if language.iso_code == localization.language.iso_code -%}
+      {%- assign current = true -%}
+    {%- endif -%}
+    <button type="submit" name="locale_code" value="{{ language.iso_code | escape }}"
+      lang="{{ language.iso_code | escape }}" title="{{ language.endonym_name | escape }}"
+      aria-label="{{ language.endonym_name | escape }}" aria-pressed="{{ current }}"{% if current %} disabled{% endif %}>
+      <span class="nb-code">{{ language.iso_code | upcase | escape }}</span>
+      <span class="nb-endonym">{{ language.endonym_name | capitalize | escape }}</span>
+    </button>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- form 'localization', id: 'NibbLanguage', class: 'nb-language' -%}
+  <div class="nb-language__tabs" role="group" aria-label="{{ 'localization.language_label' | t | escape }}">
+    {{ globe }}{{ choices }}
+  </div>
+  <details class="nb-language__menu">
+    <summary aria-label="{{ 'localization.language_label' | t | escape }} · {{ localization.language.endonym_name | escape }}">
+      {{ globe }}
+      {{ localization.language.iso_code | upcase | escape }}
+      <svg aria-hidden="true" width="10" height="6" viewBox="0 0 10 6" fill="none">
+        <path d="m1 1 4 4 4-4" stroke="currentColor" stroke-width="1.5"/>
+      </svg>
+    </summary>
+    <div>{{ choices }}</div>
+  </details>
+{%- endform -%}

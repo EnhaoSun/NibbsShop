@@ -22,7 +22,7 @@
           {{- 'icon-close.svg' | inline_asset_content -}}
         </span>
       </span>
-      <span class="nibb-search-label">Search snacks</span>
+      <span class="nibb-search-label">{% if request.locale.iso_code == 'hu' %}Nasi keresése{% else %}Search snacks{% endif %}</span>
     </summary>
     <div
       class="search-modal modal__content gradient"

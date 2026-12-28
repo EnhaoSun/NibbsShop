@@ -2,7 +2,6 @@
   Renders the header drawer menu.
 
   @param {boolean} [show_country_selector] - Whether to show the country selector. Defaults to `false`.
-  @param {boolean} [show_language_selector] - Whether to show the language selector. Defaults to `false`.
   @param {boolean} [show_social_links] - Whether to show links for configured social accounts. Defaults to `false`.
 
   @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
@@ -10,7 +9,6 @@
   @example
   {% render 'header-drawer',
     show_country_selector: true,
-    show_language_selector: true,
     show_social_links: true
   %}
 {% enddoc %}
@@ -31,19 +29,6 @@
         <div class="menu-drawer__navigation-container">
           <nav class="menu-drawer__navigation" aria-label="{{ 'sections.header.menu' | t | escape }}">
             <div class="nibb-mobile-nav">
-              {%- if show_language_selector -%}
-                {%- form 'localization', id: 'NibbMobileLanguage', class: 'nibb-language-switch nibb-language-mobile' -%}
-                  <span class="visually-hidden">{{ 'localization.language_label' | t }}</span>
-                  {%- for language in localization.available_languages -%}
-                    <button type="submit" name="locale_code" value="{{ language.iso_code | escape }}"
-                      lang="{{ language.iso_code | escape }}" aria-label="{{ language.endonym_name | escape }}"
-                      aria-pressed="{% if language.iso_code == localization.language.iso_code %}true{% else %}false{% endif %}"
-                      {% if language.iso_code == localization.language.iso_code %}disabled{% endif %}>
-                      {{ language.iso_code | upcase | escape }}
-                    </button>
-                  {%- endfor -%}
-                {%- endform -%}
-              {%- endif -%}
               <a href="{{ routes.root_url }}"{% if request.page_type == 'index' %} aria-current="page"{% endif %}>
                 {% if request.locale.iso_code == 'hu' %}Kezdőlap{% else %}Home{% endif %}
               </a>
