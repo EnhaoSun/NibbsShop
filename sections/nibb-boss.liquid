@@ -1,5 +1,6 @@
 {% capture exclusions %}{% render 'nibb-holds' %}{% endcapture %}
 {% assign held = exclusions | strip | split: '|' %}
+{% assign board_links = '' %}
 {% capture picks %}
   {% for state in (1..2) %}
     {% for block in section.blocks %}
@@ -7,21 +8,27 @@
       {% if item == blank or held contains item.handle %}{% continue %}{% endif %}
       {% if state == 1 and item.available == false %}{% continue %}{% endif %}
       {% if state == 2 and item.available %}{% continue %}{% endif %}
-          {% assign uid = section.id | append: block.id %}
-          <div class="nb-pick" {{ block.shopify_attributes }}>
-            {% render 'nibb-card', item: item, form_id: uid %}
-            <p>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</p>
-          </div>
-
+      {% capture board_link %}
+        <a{% if item.title.size > 26 %} class="nw-chalk-long"{% endif %} href="{{ item.url }}" title="{{ item.title | escape }}">{{ item.title | escape }}</a>
+      {% endcapture %}
+      {% assign board_links = board_links | append: board_link %}
+      {% assign uid = section.id | append: block.id %}
+      <div class="nb-pick" {{ block.shopify_attributes }}>
+        {% render 'nibb-card', item: item, form_id: uid %}
+        <p>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</p>
+      </div>
     {% endfor %}
   {% endfor %}
 {% endcapture %}
 {% assign picks = picks | strip %}
 {% if picks != blank %}
-<section id="nibb-picks" class="nibb-wrap nb-space" aria-labelledby="boss-{{ section.id }}">
-  <div class="nb-sign">
-    <img src="{{ 'nibb-drawer.webp' | asset_url }}" width="162" height="108" loading="lazy" alt="">
-    <h2 class="nibb-display" id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s Picks{% endif %}</h2>
+<section id="nibb-picks" class="nibb-wrap nb-space nw-counter" aria-labelledby="boss-{{ section.id }}">
+  <div class="nw-board">
+    <img src="{{ 'nw-board.webp' | asset_url }}" width="1080" height="720" loading="lazy" alt="">
+    <div class="nw-chalk">
+      <h2 id="boss-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s Picks{% endif %}</h2>
+      {{ board_links }}
+    </div>
   </div>
   <div class="nb-grid">{{ picks }}</div>
 </section>

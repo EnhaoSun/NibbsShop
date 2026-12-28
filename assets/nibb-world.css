@@ -6,6 +6,7 @@
 .nw-chalk{position:absolute;inset:13% 28% 13% 6%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;color:#fffdf0}
 .nw-chalk h2{color:#ffe49b;font:700 8.6cqw/1 NibbHand,cursive;margin:0 0 2cqw;letter-spacing:0}
 .nw-chalk a{font:600 5.1cqw/1.58 NibbHand,cursive;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:inherit;text-decoration:none}
+.nw-chalk a.nw-chalk-long{font-size:4.15cqw;line-height:1.9}
 .nw-chalk a:hover,.nw-chalk a:focus-visible{color:#ffe49b;text-decoration:underline}
 .nw-chalk a:focus-visible{outline:2px solid currentColor}
 .nw-fresh{display:flex;align-items:center;gap:12px}
