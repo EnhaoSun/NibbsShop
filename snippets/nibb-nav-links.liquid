@@ -1,5 +1,5 @@
 <a href="{{ routes.all_products_collection_url }}">{% if request.locale.iso_code == 'hu' %}Összes nasi{% else %}Shop all{% endif %}</a>
 <a href="{{ routes.root_url }}#nibb-aisles">{% if request.locale.iso_code == 'hu' %}Kategóriák{% else %}Categories{% endif %}</a>
 <a href="{{ routes.root_url }}#nibb-picks">{% if request.locale.iso_code == 'hu' %}Nibb ajánlja{% else %}Nibb’s picks{% endif %}</a>
-<a href="{{ routes.root_url }}#nibb-fresh">{% if request.locale.iso_code == 'hu' %}Újdonságok{% else %}New in{% endif %}</a>
+<a href="{{ routes.root_url }}#nibb-crave">{% if request.locale.iso_code == 'hu' %}Ízek{% else %}By craving{% endif %}</a>
 <a href="{% if pages['meet-nibb'] != blank %}{{ pages['meet-nibb'].url }}{% else %}{{ routes.root_url }}#nibb-story{% endif %}">{% if request.locale.iso_code == 'hu' %}Nibb története{% else %}Meet Nibb{% endif %}</a>

@@ -2,7 +2,7 @@
   {% if item != blank %}
     <a class="nibb-card__photo" href="{{ item.url }}" aria-label="{{ item.title | escape }}">
       {% render 'nibb-product-image', item: item %}
-      {% if item.images[1] != blank %}
+      {% if item.featured_image != blank and item.images[1] != blank %}
         {{ item.images[1] | image_url: width: 720 | image_tag: widths: '240,360,540,720', sizes: '(max-width:749px) 45vw, 22vw', class: 'nibb-alt', loading: 'lazy', alt: '' }}
       {% endif %}
       {% unless item.available %}
@@ -21,9 +21,15 @@
         {% if request.page_type == 'collection' or request.page_type == 'search' %}
           <span class="ns-notes">{{ item.metafields.custom.taste_notes.value | escape }}</span>
         {% endif %}
+        {% assign size_label = item.metafields.custom.net_weight.value %}
+        {% if size_label != blank %}
+          {% unless item.title contains size_label %}<small>{{ size_label | escape }}</small>{% endunless %}
+        {% endif %}
         {% render 'price', product: item %}
       {% else %}<p>Sample · Not for sale</p>{% endif %}
     </div>
-    {% if item.available %}{% render 'nibb-quick-add', item: item, compact: true, form_id: form_id %}{% endif %}
+    {% if item.available %}{% render 'nibb-quick-add', item: item, compact: true, form_id: form_id %}{% elsif item != blank %}
+      <button class="nibb-button nibb-plus" type="button" disabled aria-label="{{ 'products.product.sold_out' | t | escape }}">+</button>
+    {% endif %}
   </div>
 </article>

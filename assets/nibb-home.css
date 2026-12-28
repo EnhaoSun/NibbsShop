@@ -56,3 +56,43 @@ nibb-discover [hidden]{display:none!important}
  .nb-duos img{width:100%;height:118px}
  .nb-duos h3{text-align:center}
 }
+
+.snack-hero {background:#cdeeff}
+.snack-intro h1 {max-width:8em;text-wrap:balance}
+.snack-intro h1 span {display:block}
+.snack-intro p {color:var(--ink);font-weight:700}
+#nibb-aisles .snack-cat-list a {white-space:normal;text-wrap:balance}
+#nibb-aisles .snack-cat-list img.nibb-aisle-art {width:100%;aspect-ratio:1;object-fit:contain;border-radius:25%;padding:9%;background:#fff1b8}
+#nibb-aisles a:nth-child(2) img.nibb-aisle-art {background:#d9f3ff}
+#nibb-aisles a:nth-child(3) img.nibb-aisle-art {background:#ffe0e8}
+#nibb-aisles a:nth-child(4) img.nibb-aisle-art {background:#edf5ee}
+#nibb-aisles a:nth-child(5) img.nibb-aisle-art {background:#ece3ff}
+#nibb-aisles a:nth-child(6) img.nibb-aisle-art {background:#d3f4fa}
+.nb-sign img {border-radius:24px}
+.nb-pick>p {font:700 16px/1.35 var(--n-body);color:var(--muted)}
+.nb-choices [data-random] {background:#e7f6ff;color:var(--ink);border-color:#bee6fa}
+.nb-choices [data-random][aria-pressed=true] {background:var(--blue);color:white}
+#nibb-fresh .nb-grid {border:0;box-shadow:none;padding:0}
+.nb-duos {grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+.nb-duos form {background:#e6f6ff}
+.nb-duos small {grid-column:1/-1}
+.nb-duos button {background:var(--blue)}
+.nibb-story {background:#cdeeff;padding:0;overflow:hidden}
+.nibb-story__layout {grid-template-columns:2fr 1fr}
+.nibb-story__copy {padding-block:32px}
+.nibb-story__portrait {order:1;align-self:end}
+.nibb-story__portrait img {width:min(100%,310px);margin:0 auto -25%;aspect-ratio:1;object-fit:contain}
+@media(min-width:750px){
+ .snack-hero picture img[width="1672"] {aspect-ratio:2.08;object-fit:cover;object-position:center 42%}
+ .snack-intro {width:36%}
+ .snack-intro h1 {font-size:clamp(38px,5.6vw,88px)}
+}
+@media(max-width:749px){
+ .snack-hero {max-width:490px}
+ .snack-intro {top:13.5%}
+ .snack-intro h1 {font-size:clamp(27px,8.5vw,43px);max-width:none}
+ .snack-intro h1 span {display:inline}
+ .nb-sign img {width:114px;height:76px}
+ .nibb-story__layout {display:block}
+ .nibb-story__portrait img {width:175px;margin:-32px auto -60px}
+}

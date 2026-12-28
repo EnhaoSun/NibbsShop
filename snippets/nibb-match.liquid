@@ -1,3 +1,5 @@
+{% capture exclusions %}{% render 'nibb-holds' %}{% endcapture %}
+{% assign held = exclusions | strip | split: '|' %}
 {% liquid
   assign cart_ids = cart.items | map: 'product_id'
   assign focus = snack | default: cart.items.first.product
@@ -11,9 +13,11 @@
   if picks == blank
     case source
       when 'chips-savoury'
-        assign picks = collections.all.products | where: 'type', 'Chips'
+        assign more = collections.all.products | where: 'type', 'Savoury'
+        assign picks = collections.all.products | where: 'type', 'Chips' | concat: more
       when 'cookies-biscuits'
-        assign picks = collections.all.products | where: 'type', 'Cookies'
+        assign more = collections.all.products | where: 'type', 'Biscuits'
+        assign picks = collections.all.products | where: 'type', 'Cookies' | concat: more
       else
         assign picks = collections.all.products | where: 'type', 'Drinks'
     endcase
@@ -22,7 +26,7 @@
 %}
 {% capture rows %}
   {% for extra in picks %}
-    {% if extra.id == focus.id or cart_ids contains extra.id or extra.available == false %}{% continue %}{% endif %}
+    {% if held contains extra.handle or extra.id == focus.id or cart_ids contains extra.id or extra.available == false %}{% continue %}{% endif %}
     {% assign form_key = placement | append: '-' | append: extra.id %}
     <div class="ns-match">
       <a href="{{ extra.url }}">

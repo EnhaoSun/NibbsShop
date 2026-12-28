@@ -90,6 +90,9 @@
       <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
         <div class="grid__item product__media-wrapper">
           {% render 'product-media-gallery', variant_images: variant_images %}
+          {% if product.images.size > 1 %}
+            <p class="nibb-serving">{% if request.locale.iso_code == 'hu' %}Tálalási javaslat. A csomagolás eltérhet.{% else %}Serving suggestion. Packaging may vary.{% endif %}</p>
+          {% endif %}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -112,6 +115,13 @@
                 {%- when 'title' -%}
                   <div class="product__title" {{ block.shopify_attributes }}>
                     <h1>{{ product.title | escape }}</h1>
+                    {% assign size_label = product.metafields.custom.net_weight.value %}
+                    {% if size_label != blank %}
+                      {% unless product.title contains size_label %}<small>{{ size_label | escape }}</small>{% endunless %}
+                    {% endif %}
+                    {% if product.metafields.custom.taste_notes != blank %}
+                      <p class="ns-tastes">{{ product.metafields.custom.taste_notes.value | escape }}</p>
+                    {% endif %}
                     <a href="{{ product.url }}" class="product__title">
                       <h2 class="h1">
                         {{ product.title | escape }}

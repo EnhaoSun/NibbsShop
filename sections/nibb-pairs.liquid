@@ -1,10 +1,11 @@
-<section class="nibb-wrap nb-pairs nb-space" aria-labelledby="pairs-{{ section.id }}">
-  <h2 class="nibb-display" id="pairs-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb kedvenc párosai{% else %}Nibb’s snack duos{% endif %}</h2>
-  <div class="nb-duos">
+{% capture exclusions %}{% render 'nibb-holds' %}{% endcapture %}
+{% assign held = exclusions | strip | split: '|' %}
+{% capture duos %}
     {% for block in section.blocks %}
-      {% if block.settings.items.count != 2 %}{% continue %}{% endif %}
+      {% if block.settings.items.count != 2 or held contains block.settings.items.first.handle or held contains block.settings.items.last.handle %}{% continue %}{% endif %}
       <form data-nibb-pair method="post" action="{{ routes.cart_add_url }}" {{ block.shopify_attributes }}>
         <h3>{% if request.locale.iso_code == 'hu' %}{{ block.settings.hu | default: block.settings.label | escape }}{% else %}{{ block.settings.label | escape }}{% endif %}</h3>
+        <small>{% if request.locale.iso_code == 'hu' %}Külön is megvásárolhatók.{% else %}Sold separately.{% endif %}</small>
         {% assign ready = true %}
         {% assign total = 0 %}
         {% for item in block.settings.items %}
@@ -27,8 +28,16 @@
         <span role="alert" hidden data-failure="{% if request.locale.iso_code == 'hu' %}A kosár nem frissült. Ellenőrizd a kosarat.{% else %}Check your bag before trying again.{% endif %}"></span>
       </form>
     {% endfor %}
+{% endcapture %}
+{% assign duos = duos | strip %}
+{% if duos != blank %}
+<section class="nibb-wrap nb-pairs nb-space" aria-labelledby="pairs-{{ section.id }}">
+  <h2 class="nibb-display" id="pairs-{{ section.id }}">{% if request.locale.iso_code == 'hu' %}Nibb kedvenc párosai{% else %}Nibb’s snack duos{% endif %}</h2>
+  <div class="nb-duos">
+    {{ duos }}
   </div>
 </section>
+{% endif %}
 {% schema %}
 {
   "name": "Nibb · Snack duos",
